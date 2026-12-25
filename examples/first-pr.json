@@ -1,0 +1,14 @@
+{
+  "id":"first-pr",
+  "revision":1,
+  "source":"fictional sample",
+  "issue":{"number":17,"title":"The getting-started example points to a missing file"},
+  "tree":["README.md","CONTRIBUTING.md","examples/hello.py"],
+  "guide":"Explain the user impact and say what you checked. Keep each change focused.",
+  "diff":"--- a/README.md\n+++ b/README.md\n@@ -1 +1 @@\n-Open examples/start.py to see a greeting.\n+Open examples/hello.py to see a greeting.",
+  "checks":[
+    {"id":"change","label":"Which path changed?","options":{"a":"hello.py to start.py","b":"examples/start.py to examples/hello.py","c":"README.md to README.txt"},"answer":"b","hint":"Compare the removed and added lines."},
+    {"id":"impact","label":"Who benefits and why?","options":{"a":"New users can locate the example","b":"Maintainers get faster CI","c":"The Python runtime becomes faster"},"answer":"a","hint":"Imagine following the original README."},
+    {"id":"verification","label":"What did you verify?","options":{"a":"I haven't checked yet","b":"I ran all tests","c":"I compared the diff with the tree"},"answer":"c","requiresOpened":["diff","tree"],"hint":"Open both views and check whether the new path exists."}
+  ]
+}
