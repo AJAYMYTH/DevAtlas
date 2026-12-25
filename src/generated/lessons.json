@@ -1,0 +1,201 @@
+{
+  "version": 1,
+  "lessons": [
+    {
+      "id": "developer-tools/terminal",
+      "title": "Locate a README and check your working directory",
+      "description": "Use pwd, ls, and cd to confirm which folder you are editing before running project commands.",
+      "href": "/developer-tools/terminal/",
+      "headings": [
+        "Why it matters",
+        "Example",
+        "Typical mistake",
+        "Exercise",
+        "Further reading and next step"
+      ],
+      "commands": [
+        "README.md",
+        "examples/hello.py",
+        "pwd",
+        "ls",
+        "CONTRIBUTING.md",
+        "cd examples",
+        "examples/examples/hello.py"
+      ],
+      "aliases": [
+        "pwd",
+        "ls",
+        "cd",
+        "working directory",
+        "terminal",
+        "readme",
+        "ಟರ್ಮಿನಲ್",
+        "ಫೋಲ್ಡರ್",
+        "टर्मिनल",
+        "डायरेक्टरी"
+      ],
+      "summary": "Most beginner terminal errors happen because a command runs inside the wrong folder. Before inspecting files or creating a pull request, confirm your current working directory.\n\nWhy it matters\n\nRelative paths like `README.md` or `examples/hello.py` only resolve from the folder your shell is currently inside. Checking where you are takes two seconds and prevents confusing \"No such file or directory\" errors.\n\nExample\n\nRun three read-only commands in your terminal:\n\npwd\nls\ncd examples\nls\n\n- `pwd` prints the full path of your current working directory (for example `/home/user/greeting`).\n- `ls` lists the files and folders right there (`README.md`, `CONTRIBUTING.md`, `examples`).\n- `cd examples` moves into the `examples` folder so the next `ls` shows `hello.py`.\n\nTo return to the project root, run:\n\ncd ..\n\nTypical mistake\n\nTyping `examples/hello.py` when you are already inside the `examples` folder. That makes the shell look for `examples/examples/hello.py`, which does not exist. Always check `pwd` if a path fails.\n\nExercise\n\nSuppose `pwd` outputs `/home/student/projects/greeting/examples` and you need to read `README.md` at the project root. Write down:\n\n1. Which command returns you to the project root?\n2. Which file path confirms you see both `README.md` and `CONTRIBUTING.md`?\n\nFurther reading and next step\n\nSee the GNU Coreutils manual for pwd and ls.\n\nNext lesson: Identify your change branch and base branch.",
+      "body": "Most beginner terminal errors happen because a command runs inside the wrong folder. Before inspecting files or creating a pull request, confirm your current working directory.\n\nWhy it matters\n\nRelative paths like `README.md` or `examples/hello.py` only resolve from the folder your shell is currently inside. Checking where you are takes two seconds and prevents confusing \"No such file or directory\" errors.\n\nExample\n\nRun three read-only commands in your terminal:\n\npwd\nls\ncd examples\nls\n\n- `pwd` prints the full path of your current working directory (for example `/home/user/greeting`).\n- `ls` lists the files and folders right there (`README.md`, `CONTRIBUTING.md`, `examples`).\n- `cd examples` moves into the `examples` folder so the next `ls` shows `hello.py`.\n\nTo return to the project root, run:\n\ncd ..\n\nTypical mistake\n\nTyping `examples/hello.py` when you are already inside the `examples` folder. That makes the shell look for `examples/examples/hello.py`, which does not exist. Always check `pwd` if a path fails.\n\nExercise\n\nSuppose `pwd` outputs `/home/student/projects/greeting/examples` and you need to read `README.md` at the project root. Write down:\n\n1. Which command returns you to the project root?\n2. Which file path confirms you see both `README.md` and `CONTRIBUTING.md`?\n\nFurther reading and next step\n\nSee the GNU Coreutils manual for pwd and ls.\n\nNext lesson: Identify your change branch and base branch."
+    },
+    {
+      "id": "git-github/branches",
+      "title": "Identify your change branch and base branch",
+      "description": "Read a simple branch diagram so your pull request targets the right base branch.",
+      "href": "/git-github/branches/",
+      "headings": [
+        "Why it matters",
+        "Example",
+        "Typical mistake",
+        "Exercise",
+        "Further reading and next step"
+      ],
+      "commands": [
+        "git branch",
+        "git switch -c docs/fix-readme-path",
+        "README.md",
+        "examples/hello.py"
+      ],
+      "aliases": [
+        "branch",
+        "base branch",
+        "feature branch",
+        "head",
+        "git switch",
+        "git branch",
+        "ಬ್ರಾಂಚ್",
+        "ಶಾಖೆ",
+        "ब्रांच",
+        "शाखा"
+      ],
+      "summary": "A branch keeps your work separate while a project continues moving forward. Every pull request compares two branches: your change branch (where your commits live) and the base branch (where the maintainer wants to merge them).\n\nWhy it matters\n\nIf you edit the default branch directly or open a pull request against the wrong base branch, your diff may show unrelated commits or conflict with other contributors' work.\n\nExample\n\nRead this simple branch diagram:\n\nmain (base branch)\n  ●──●──────────────────● (latest project commits)\n      \\\n       ●  docs/fix-readme-path (your change branch)\n\nCreate a focused change branch from `main` before editing:\n\ngit branch\ngit switch -c docs/fix-readme-path\n\n- `git branch` shows which branch is currently active.\n- `git switch -c docs/fix-readme-path` creates and switches to a new branch named after the task.\n- When you open a pull request, base is `main` and compare (head) is `docs/fix-readme-path`.\n\nTypical mistake\n\nMixing two unrelated tasks on one branch, such as fixing a typo in `README.md` and reformatting `examples/hello.py`. Keep one branch per focused issue so reviewers can approve or reject it cleanly.\n\nExercise\n\nFrom the diagram above, answer these two questions without running any command:\n\n1. Which branch is the intended base branch?\n2. Which branch holds the single README path fix?\n\nFurther reading and next step\n\nSee GitHub Docs on about branches.\n\nNext lesson: Find the contributio",
+      "body": "A branch keeps your work separate while a project continues moving forward. Every pull request compares two branches: your change branch (where your commits live) and the base branch (where the maintainer wants to merge them).\n\nWhy it matters\n\nIf you edit the default branch directly or open a pull request against the wrong base branch, your diff may show unrelated commits or conflict with other contributors' work.\n\nExample\n\nRead this simple branch diagram:\n\nmain (base branch)\n  ●──●──────────────────● (latest project commits)\n      \\\n       ●  docs/fix-readme-path (your change branch)\n\nCreate a focused change branch from `main` before editing:\n\ngit branch\ngit switch -c docs/fix-readme-path\n\n- `git branch` shows which branch is currently active.\n- `git switch -c docs/fix-readme-path` creates and switches to a new branch named after the task.\n- When you open a pull request, base is `main` and compare (head) is `docs/fix-readme-path`.\n\nTypical mistake\n\nMixing two unrelated tasks on one branch, such as fixing a typo in `README.md` and reformatting `examples/hello.py`. Keep one branch per focused issue so reviewers can approve or reject it cleanly.\n\nExercise\n\nFrom the diagram above, answer these two questions without running any command:\n\n1. Which branch is the intended base branch?\n2. Which branch holds the single README path fix?\n\nFurther reading and next step\n\nSee GitHub Docs on about branches.\n\nNext lesson: Find the contribution guide and check issue scope."
+    },
+    {
+      "id": "git-github/pull-requests",
+      "title": "Write your first pull request",
+      "description": "Give a reviewer enough information to understand and check a change.",
+      "href": "/git-github/pull-requests/",
+      "headings": [
+        "Why it matters",
+        "Read the change",
+        "Explain it in three steps",
+        "Typical mistake",
+        "Try it",
+        "Further reading and next step"
+      ],
+      "commands": [
+        "examples/start.py",
+        "examples/hello.py",
+        "README.md"
+      ],
+      "aliases": [
+        "pull request",
+        "pr",
+        "diff",
+        "commit",
+        "verification",
+        "check",
+        "ಪುಲ್ ರಿಕ್ವೆಸ್ಟ್",
+        "ಪರಿಶೀಲನೆ",
+        "पुल रिक्वेस्ट",
+        "जांच"
+      ],
+      "summary": "A pull request asks maintainers to review a change before merging it. A reviewer needs to know which problem you solved and how to check the result.\n\nWhy it matters\n\nEven a one-line documentation fix can stall if the description only says \"Fixed docs.\" A clear title, user impact, and honest verification note help maintainers review your work quickly and confidently.\n\nRead the change\n\nA project tells new users to open a file called `examples/start.py`. The file tree shows only `examples/hello.py`. Read the proposed edit.\n\n- Open examples/start.py to see a greeting.\n+ Open examples/hello.py to see a greeting.\n\nOnly `README.md` changed. A title like \"Fix application startup\" would give reviewers the wrong impression.\n\nExplain it in three steps\n\n1. Name the file you edited and the exact paths you changed (`examples/start.py` to `examples/hello.py`).\n2. Explain what happened to a beginner following the old instructions.\n3. State what you actually checked. Comparing a path with a file tree is a manual check. If you did not run the application, avoid claiming tests passed.\n\nTypical mistake\n\nWriting \"All tests pass\" for a documentation-only change when you never ran any tests—or copying an unrelated title. Honest manual verification builds more trust than an invented CI pass.\n\nTry it\n\nDraft your first PR and improve one missing detail using Issue 17. Notice how your second attempt changes after checking the diff and file tree.\n\nFurthe",
+      "body": "A pull request asks maintainers to review a change before merging it. A reviewer needs to know which problem you solved and how to check the result.\n\nWhy it matters\n\nEven a one-line documentation fix can stall if the description only says \"Fixed docs.\" A clear title, user impact, and honest verification note help maintainers review your work quickly and confidently.\n\nRead the change\n\nA project tells new users to open a file called `examples/start.py`. The file tree shows only `examples/hello.py`. Read the proposed edit.\n\n- Open examples/start.py to see a greeting.\n+ Open examples/hello.py to see a greeting.\n\nOnly `README.md` changed. A title like \"Fix application startup\" would give reviewers the wrong impression.\n\nExplain it in three steps\n\n1. Name the file you edited and the exact paths you changed (`examples/start.py` to `examples/hello.py`).\n2. Explain what happened to a beginner following the old instructions.\n3. State what you actually checked. Comparing a path with a file tree is a manual check. If you did not run the application, avoid claiming tests passed.\n\nTypical mistake\n\nWriting \"All tests pass\" for a documentation-only change when you never ran any tests—or copying an unrelated title. Honest manual verification builds more trust than an invented CI pass.\n\nTry it\n\nDraft your first PR and improve one missing detail using Issue 17. Notice how your second attempt changes after checking the diff and file tree.\n\nFurther reading and next step\n\nFurther reading from GitHub Docs on creating a pull request.\n\nNext lesson: Respond to a reviewer requesting evidence."
+    },
+    {
+      "id": "git-github/reviews",
+      "title": "Respond to a reviewer requesting evidence",
+      "description": "Reply honestly when a maintainer asks how you verified a documentation change, then revise your draft.",
+      "href": "/git-github/reviews/",
+      "headings": [
+        "Why it matters",
+        "Example",
+        "Typical mistake",
+        "Exercise",
+        "Further reading and next step"
+      ],
+      "commands": [
+        "README.md",
+        "examples/start.py",
+        "examples/hello.py"
+      ],
+      "aliases": [
+        "review",
+        "reviewer",
+        "feedback",
+        "ci",
+        "test",
+        "revise",
+        "ರಿವ್ಯೂ",
+        "ಪ್ರತಿಕ್ರಿಯೆ",
+        "रिव्यू",
+        "समीक्षा"
+      ],
+      "summary": "Code review is a conversation, not a grade. When a maintainer asks \"How did you verify this?\", they want accurate evidence they can trust—not perfection.\n\nWhy it matters\n\nResponding with clear, truthful evidence keeps the review moving and helps both you and the maintainer catch mistakes before merging.\n\nExample\n\nSuppose you submitted a fix to `README.md` changing `examples/start.py` to `examples/hello.py`. A reviewer replies:\n\n> Thanks for the PR! Did you run the test suite or check this manually?\n\nCompare three possible replies:\n\n- Weak (dishonest): \"Yes, all tests pass.\" (Risky if no tests ran.)\n- Weak (silent): Ignore the question and push another commit. (Leaves the reviewer guessing.)\n- Strong (honest and specific): \"This is a docs-only change, so I did not run automated tests. I compared the updated path in `README.md` with the repository file tree and confirmed `examples/hello.py` exists.\"\n\nUpdate your pull request description with that same verification line so future readers see it without scrolling through comments.\n\nTypical mistake\n\nTaking a question about tests personally, or claiming CI passed because the button looked green without reading which checks actually ran. For docs-only changes, state the exact manual check you performed.\n\nExercise\n\nDraft a two-sentence reply for this reviewer comment:\n\n> Could you confirm whether `examples/start.py` is still linked anywhere else?\n\nOnly claim what you actually checked.",
+      "body": "Code review is a conversation, not a grade. When a maintainer asks \"How did you verify this?\", they want accurate evidence they can trust—not perfection.\n\nWhy it matters\n\nResponding with clear, truthful evidence keeps the review moving and helps both you and the maintainer catch mistakes before merging.\n\nExample\n\nSuppose you submitted a fix to `README.md` changing `examples/start.py` to `examples/hello.py`. A reviewer replies:\n\n> Thanks for the PR! Did you run the test suite or check this manually?\n\nCompare three possible replies:\n\n- Weak (dishonest): \"Yes, all tests pass.\" (Risky if no tests ran.)\n- Weak (silent): Ignore the question and push another commit. (Leaves the reviewer guessing.)\n- Strong (honest and specific): \"This is a docs-only change, so I did not run automated tests. I compared the updated path in `README.md` with the repository file tree and confirmed `examples/hello.py` exists.\"\n\nUpdate your pull request description with that same verification line so future readers see it without scrolling through comments.\n\nTypical mistake\n\nTaking a question about tests personally, or claiming CI passed because the button looked green without reading which checks actually ran. For docs-only changes, state the exact manual check you performed.\n\nExercise\n\nDraft a two-sentence reply for this reviewer comment:\n\n> Could you confirm whether `examples/start.py` is still linked anywhere else?\n\nOnly claim what you actually checked. If you have not searched the rest of the repository yet, say so clearly and explain your next step.\n\nFurther reading and next step\n\nSee GitHub Docs on reviewing proposed changes.\n\nReady to practice? Open the First PR exercise and compare your attempts."
+    },
+    {
+      "id": "mindset/problem-solving",
+      "title": "Turn a vague bug report into clear steps",
+      "description": "Separate expected behavior, observed behavior, and a short reproduction before writing code.",
+      "href": "/mindset/problem-solving/",
+      "headings": [
+        "Why it matters",
+        "Example",
+        "Typical mistake",
+        "Exercise",
+        "Further reading and next step"
+      ],
+      "commands": [
+        "README.md",
+        "examples/start.py",
+        "examples/hello.py"
+      ],
+      "aliases": [
+        "bug report",
+        "reproduction",
+        "expected behavior",
+        "observed behavior",
+        "ಸಮಸ್ಯೆ",
+        "ಬಗ್",
+        "समस्या",
+        "बग"
+      ],
+      "summary": "Before you touch code or open a pull request, make sure you can describe the problem in plain words. Maintainers can only review a fix when they agree on what was broken.\n\nWhy it matters\n\nA message like \"The getting-started page is broken\" forces a maintainer to guess. A focused report states three things: what should happen, what actually happened, and the exact steps that show the difference.\n\nExample\n\nRead a vague note from a beginner:\n\n> The greeting example does not work.\n\nNow rewrite it using the three parts:\n\n- Expected behavior: Following `README.md` opens a working greeting script.\n- Observed behavior: `README.md` points to `examples/start.py`, which does not exist in the repository.\n- Reproduction: Check the root file list and compare it with line 1 of `README.md`. The directory only contains `examples/hello.py`.\n\nYou did not need to run Python or guess about hidden files to prove this mismatch.\n\nTypical mistake\n\nJumping straight to a rewrite (\"let me reorganize all examples\") when the issue only asks to fix one broken path. Large unrequested changes slow down review and hide the real fix.\n\nExercise\n\nRewrite this vague report into expected behavior, observed behavior, and one reproduction step:\n\n> Search stops working sometimes.\n\nCheck that a teammate reading your note could reproduce the issue without asking you a follow-up question.\n\nFurther reading and next step\n\nSee GitHub Docs on writing clear issues.\n\nNext less",
+      "body": "Before you touch code or open a pull request, make sure you can describe the problem in plain words. Maintainers can only review a fix when they agree on what was broken.\n\nWhy it matters\n\nA message like \"The getting-started page is broken\" forces a maintainer to guess. A focused report states three things: what should happen, what actually happened, and the exact steps that show the difference.\n\nExample\n\nRead a vague note from a beginner:\n\n> The greeting example does not work.\n\nNow rewrite it using the three parts:\n\n- Expected behavior: Following `README.md` opens a working greeting script.\n- Observed behavior: `README.md` points to `examples/start.py`, which does not exist in the repository.\n- Reproduction: Check the root file list and compare it with line 1 of `README.md`. The directory only contains `examples/hello.py`.\n\nYou did not need to run Python or guess about hidden files to prove this mismatch.\n\nTypical mistake\n\nJumping straight to a rewrite (\"let me reorganize all examples\") when the issue only asks to fix one broken path. Large unrequested changes slow down review and hide the real fix.\n\nExercise\n\nRewrite this vague report into expected behavior, observed behavior, and one reproduction step:\n\n> Search stops working sometimes.\n\nCheck that a teammate reading your note could reproduce the issue without asking you a follow-up question.\n\nFurther reading and next step\n\nSee GitHub Docs on writing clear issues.\n\nNext lesson: Locate a README in the terminal."
+    },
+    {
+      "id": "open-source/contributing",
+      "title": "Find the contribution policy and check issue scope",
+      "description": "Read README.md and CONTRIBUTING.md before editing so your change matches project rules.",
+      "href": "/open-source/contributing/",
+      "headings": [
+        "Why it matters",
+        "Example",
+        "Typical mistake",
+        "Exercise",
+        "Further reading and next step"
+      ],
+      "commands": [
+        "CONTRIBUTING.md",
+        "README.md",
+        "examples/hello.py"
+      ],
+      "aliases": [
+        "contributing",
+        "issue",
+        "scope",
+        "maintainer",
+        "upstream",
+        "fork",
+        "ಕೊಡುಗೆ",
+        "ನಿಯಮ",
+        "योगदान",
+        "नियम"
+      ],
+      "summary": "Every open-source repository sets its own rules for contributors. Before writing a fix, check the project's `CONTRIBUTING.md` (or the contributing section of `README.md`) and confirm what the issue actually asks for.\n\nWhy it matters\n\nMaintainers spend limited volunteer time reviewing pull requests. Following the repository's documented rules—branch naming, testing expectations, and issue scope—shows respect for that time and makes your contribution easier to accept.\n\nExample\n\nIn our sample greeting repository, the root contains:\n\n- `README.md`\n- `CONTRIBUTING.md`\n- `examples/hello.py`\n\n`CONTRIBUTING.md` states:\n\n> Explain the user impact and say what you checked. Keep each change focused.\n\nAnd Issue 17 states:\n\n> The getting-started example points to a missing file.\n\nTogether, those two sources define the scope: update the broken example path in `README.md`, explain why the broken path hurt beginners, and state how you checked the new path.\n\nTypical mistake\n\nAssuming a repository has no rules just because you cannot see `CONTRIBUTING.md` in the root folder. Contribution notes often live inside `README.md`, `.github/CONTRIBUTING.md`, or a `docs/` directory. State clearly if you only checked the root files.\n\nExercise\n\nInspect the sample repository in the Repo Explorer or check a public repository you know. Write down:\n\n1. Where the project keeps its contribution guidance (or note that none was found at root).\n2. One requirement ",
+      "body": "Every open-source repository sets its own rules for contributors. Before writing a fix, check the project's `CONTRIBUTING.md` (or the contributing section of `README.md`) and confirm what the issue actually asks for.\n\nWhy it matters\n\nMaintainers spend limited volunteer time reviewing pull requests. Following the repository's documented rules—branch naming, testing expectations, and issue scope—shows respect for that time and makes your contribution easier to accept.\n\nExample\n\nIn our sample greeting repository, the root contains:\n\n- `README.md`\n- `CONTRIBUTING.md`\n- `examples/hello.py`\n\n`CONTRIBUTING.md` states:\n\n> Explain the user impact and say what you checked. Keep each change focused.\n\nAnd Issue 17 states:\n\n> The getting-started example points to a missing file.\n\nTogether, those two sources define the scope: update the broken example path in `README.md`, explain why the broken path hurt beginners, and state how you checked the new path.\n\nTypical mistake\n\nAssuming a repository has no rules just because you cannot see `CONTRIBUTING.md` in the root folder. Contribution notes often live inside `README.md`, `.github/CONTRIBUTING.md`, or a `docs/` directory. State clearly if you only checked the root files.\n\nExercise\n\nInspect the sample repository in the Repo Explorer or check a public repository you know. Write down:\n\n1. Where the project keeps its contribution guidance (or note that none was found at root).\n2. One requirement from that guide that affects how you write your pull request.\n\nFurther reading and next step\n\nSee GitHub Docs on setting guidelines for repository contributors.\n\nNext lesson: Write your first pull request."
+    }
+  ]
+}

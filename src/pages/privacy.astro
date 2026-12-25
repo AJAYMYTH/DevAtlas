@@ -1,0 +1,49 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'Privacy and data handling',
+    description: 'How DevAtlas handles browser storage, voice clips, mentor requests, and public GitHub reads.',
+    tableOfContents: false,
+  }}
+>
+  <nav class="da-nav-strip" aria-label="Primary">
+    <a href="/git-github/pull-requests/">Learn</a>
+    <a href="/practice/first-pr/">Practice</a>
+    <a href="/explorer/">Explore</a>
+    <a href="/progress/">Progress</a>
+    <a href="/mentor/">Mentor</a>
+  </nav>
+
+  <div class="da-card">
+    <h2>On-device storage</h2>
+    <p>
+      DevAtlas stores only completed lesson IDs, your best structured check count for the First PR exercise, and an updated timestamp under the browser key <code>devatlas.progress.v1</code>. No audio, transcripts, PR drafts, email addresses, or user accounts are stored persistently.
+    </p>
+    <p>
+      You can clear this key anytime from the <a href="/progress/">Progress page</a>.
+    </p>
+  </div>
+
+  <div class="da-card">
+    <h2>Sarvam AI voice and mentoring</h2>
+    <p>When live AI is enabled by the site operator:</p>
+    <ul>
+      <li><strong>Mentor questions:</strong> Your question and the selected lesson excerpt are sent to Sarvam AI (<code>sarvam-105b</code>). Drafts and public repository excerpts are included only when you check the opt-in box.</li>
+      <li><strong>Voice input:</strong> Pressing <em>Allow mic &amp; start</em> sends a short audio clip (up to 25 seconds, max 3 MiB) to Sarvam AI (<code>saaras:v4</code>) for transcription. You can always review or edit the transcript before sending, or type instead.</li>
+      <li><strong>Voice playback:</strong> Pressing <em>Listen</em> sends up to 500 characters of the written answer to Sarvam AI (<code>bulbul:v4-flash</code>) to synthesize a short MP3 clip.</li>
+    </ul>
+    <p class="da-hint">
+      Do not share API keys, passwords, private code, or personal information. Provider retention and privacy are governed by Sarvam AI's current terms.
+    </p>
+  </div>
+
+  <div class="da-card">
+    <h2>Public GitHub reads</h2>
+    <p>
+      The Repo Explorer performs unauthenticated, read-only requests to <code>https://api.github.com</code> for public repository metadata, root filenames, <code>README.md</code>, and root <code>CONTRIBUTING.md</code> when present. DevAtlas never modifies any GitHub repository or opens pull requests.
+    </p>
+  </div>
+</StarlightPage>

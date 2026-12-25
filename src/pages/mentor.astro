@@ -1,0 +1,26 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { MentorPanel } from '@/components/MentorPanel';
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'Engineering mentor',
+    description: 'Ask a lesson-specific question in Kannada, Hindi, or English.',
+    tableOfContents: false,
+  }}
+>
+  <nav class="da-nav-strip" aria-label="Primary">
+    <a href="/git-github/pull-requests/">Learn</a>
+    <a href="/practice/first-pr/">Practice</a>
+    <a href="/explorer/">Explore</a>
+    <a href="/progress/">Progress</a>
+    <a href="/mentor/" aria-current="page">Mentor</a>
+  </nav>
+
+  <p>
+    Choose a lesson, pick your explanation language, and type or speak a short question. Commands, file paths, and Git terms stay exact.
+  </p>
+
+  <MentorPanel client:load initialLessonId="git-github/pull-requests" allowLessonSwitch={true} />
+</StarlightPage>

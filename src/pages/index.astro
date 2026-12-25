@@ -1,0 +1,63 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { STARTER_LESSONS } from '@/lib/shared/lessons-meta';
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'Write your first pull request',
+    description: 'Practice turning a vague PR description into a clear, verifiable contribution with multilingual guidance.',
+    template: 'splash',
+    tableOfContents: false,
+  }}
+>
+  <nav class="da-nav-strip" aria-label="Primary">
+    <a href="/git-github/pull-requests/">Learn</a>
+    <a href="/practice/first-pr/">Practice</a>
+    <a href="/explorer/">Explore</a>
+    <a href="/progress/">Progress</a>
+    <a href="/mentor/">Mentor</a>
+  </nav>
+
+  <section class="da-hero">
+    <p>
+      Open an unfamiliar repository, find its contribution rules, and explain a small change clearly so a maintainer can review it. Ask questions in Kannada, Hindi, or English while keeping technical terms exact.
+    </p>
+    <div class="da-row" style="margin-top: 1.25rem;">
+      <a href="/practice/first-pr/" class="da-btn da-btn-primary">Start "Your first pull request"</a>
+      <a href="/git-github/pull-requests/" class="da-btn">Read the lesson</a>
+      <a href="/mentor/" class="da-btn">Ask the mentor</a>
+    </div>
+  </section>
+
+  <div class="da-card">
+    <span class="da-badge da-badge-sample">Fictional sample · Issue #17</span>
+    <h2 style="font-size: 1.25rem; margin-top: 0.5rem;">The getting-started example points to a missing file</h2>
+    <p>
+      Compare a weak draft (<em>"Fixed docs."</em>) with your revised pull request description after inspecting a two-line diff and file tree.
+    </p>
+    <pre class="da-diff-block" aria-label="Sample diff preview"><span class="da-diff-del">- Open examples/start.py to see a greeting.</span><span class="da-diff-add">+ Open examples/hello.py to see a greeting.</span></pre>
+  </div>
+
+  <section style="margin-top: 1.75rem;">
+    <h2>Starter learning path (6 complete lessons)</h2>
+    <p class="da-hint">
+      No account needed. Progress stays on your device. Read any lesson or jump directly into practice.
+    </p>
+    <ul class="da-lesson-list">
+      {STARTER_LESSONS.map((lesson, idx) => (
+        <li class="da-lesson-item">
+          <div>
+            <a href={lesson.href} style="font-weight: 600;">
+              {idx + 1}. {lesson.title}
+            </a>
+            <p class="da-hint" style="margin: 0.15rem 0 0 0;">{lesson.task}</p>
+          </div>
+          <a href={lesson.href} class="da-btn da-btn-sm">
+            Read lesson<span class="da-sr-only">: {lesson.title}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</StarlightPage>

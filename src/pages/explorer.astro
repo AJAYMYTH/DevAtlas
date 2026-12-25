@@ -1,0 +1,26 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { RepositoryView } from '@/components/RepositoryView';
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'Public repository explorer',
+    description: 'Inspect a public GitHub repository or open the Issue 17 sample fixture.',
+    tableOfContents: false,
+  }}
+>
+  <nav class="da-nav-strip" aria-label="Primary">
+    <a href="/git-github/pull-requests/">Learn</a>
+    <a href="/practice/first-pr/">Practice</a>
+    <a href="/explorer/" aria-current="page">Explore</a>
+    <a href="/progress/">Progress</a>
+    <a href="/mentor/">Mentor</a>
+  </nav>
+
+  <p>
+    Open the bundled Issue 17 sample or inspect a public GitHub repository's root files, <code>README.md</code>, and <code>CONTRIBUTING.md</code> (read-only).
+  </p>
+
+  <RepositoryView client:load />
+</StarlightPage>

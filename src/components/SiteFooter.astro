@@ -1,0 +1,34 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro';
+import { MentorDrawer } from './MentorDrawer';
+import { LessonCompleteButton } from './LessonCompleteButton';
+import { PUBLISHED_LESSON_IDS, type LessonId } from '@/lib/shared/contracts';
+
+const pathname = Astro.url.pathname.replace(/^\/+|\/+$/g, '');
+const isLessonPage = (PUBLISHED_LESSON_IDS as readonly string[]).includes(pathname);
+const lessonId = isLessonPage ? (pathname as LessonId) : null;
+---
+
+{lessonId && (
+  <div class="da-card" style="margin-top: 2rem;">
+    <div class="da-row" style="justify-content: space-between;">
+      <LessonCompleteButton client:load lessonId={lessonId} />
+      <MentorDrawer client:load lessonId={lessonId} />
+    </div>
+  </div>
+)}
+
+<div class="da-footer-bar">
+  <nav class="da-footer-links" aria-label="Workspace links">
+    <a href="/">Home</a>
+    <a href="/git-github/pull-requests/">Learn</a>
+    <a href="/practice/first-pr/">Practice</a>
+    <a href="/mentor/">Mentor</a>
+    <a href="/explorer/">Explore</a>
+    <a href="/progress/">Progress</a>
+    <a href="/privacy/">Privacy</a>
+  </nav>
+  <span>DevAtlas V1 — Local practice only. No GitHub writes, no account required.</span>
+</div>
+
+<Default><slot /></Default>

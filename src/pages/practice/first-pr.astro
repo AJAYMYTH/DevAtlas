@@ -1,0 +1,26 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { PracticeForm } from '@/components/PracticeForm';
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'Practice: Your first pull request',
+    description: 'Draft, check, and revise a pull request description for fictional Issue #17.',
+    tableOfContents: false,
+  }}
+>
+  <nav class="da-nav-strip" aria-label="Primary">
+    <a href="/git-github/pull-requests/">Learn</a>
+    <a href="/practice/first-pr/" aria-current="page">Practice</a>
+    <a href="/explorer/">Explore</a>
+    <a href="/progress/">Progress</a>
+    <a href="/mentor/">Mentor</a>
+  </nav>
+
+  <p>
+    Inspect the diff and file tree, write your draft, and check three deterministic criteria. Your first attempt is kept in memory so you can compare your revision side by side.
+  </p>
+
+  <PracticeForm client:load />
+</StarlightPage>
