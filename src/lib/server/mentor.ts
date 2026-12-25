@@ -241,13 +241,13 @@ export async function runMentorTurn(params: {
       { role: 'user', content: buildUserPayload(input, lessonEvidence) },
     ];
 
-    // Model request #1 (1200 tokens leaves headroom for sarvam-105b reasoning tokens)
+    // Model request #1 (3072 leaves ample headroom for Kannada/Hindi reasoning tokens + JSON)
     const firstTurn = await callSarvamChat({
       config,
       messages: baseMessages,
       tools: modelTools.length > 0 ? modelTools : undefined,
-      maxTokens: 1200,
-      timeoutMs: Math.min(15_000, remainingMs()),
+      maxTokens: 3072,
+      timeoutMs: Math.min(20_000, remainingMs()),
       fetchImpl,
     });
 
@@ -356,8 +356,8 @@ export async function runMentorTurn(params: {
           },
           ...toolMessages,
         ],
-        maxTokens: 1200,
-        timeoutMs: Math.min(12_000, remainingMs()),
+        maxTokens: 3072,
+        timeoutMs: Math.min(18_000, remainingMs()),
         fetchImpl,
       });
 

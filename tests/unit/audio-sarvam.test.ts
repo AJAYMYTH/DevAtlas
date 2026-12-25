@@ -95,6 +95,13 @@ describe('Sarvam adapters (T02, T06, T11)', () => {
     expect(prose.answer).toBe('A pull request asks for review.');
     expect(prose.followUp.length).toBeGreaterThan(0);
 
+    const truncated = parseMentorModelContent(
+      '{"answer":"Branch keeps work separate.","followUp":"Which base branch',
+      'kn-IN'
+    );
+    expect(truncated.answer).toBe('Branch keeps work separate.');
+    expect(truncated.answer).not.toContain('{"answer"');
+
     expect(() => parseMentorModelContent('   ', 'en-IN')).toThrow(SarvamError);
   });
 

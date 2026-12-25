@@ -138,7 +138,17 @@ export function parseMentorModelContent(
         };
       }
     } catch {
-      // Fall through to plain prose check
+      // Never expose raw partial JSON syntax if a reasoning model hits max_tokens mid-JSON
+      const partialAnswer = candidate.match(/"answer"\s*:\s*"((?:[^"\\]|\\.)*)"/);
+      if (partialAnswer?.[1]) {
+        const unescaped = partialAnswer[1].replace(/\\"/g, '"').replace(/\\n/g, '\n').trim();
+        if (unescaped) {
+          return {
+            answer: unescaped.slice(0, 3800),
+            followUp: defaultFollowUp(language),
+          };
+        }
+      }
     }
   }
 

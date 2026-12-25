@@ -1,14 +1,14 @@
 # Build record
 
-Updated 25 December 2026 IST. Local V1 implementation complete across M0–M4, verified offline, in real Chrome 159 via `agent-browser`, **and live-tested on Sarvam `sarvam-105b` + `bulbul:v4-flash`**. Saaras live mic test, public push (after key rotation), Vercel deployment, and final submission remain.
+Updated 25 December 2026 IST. **All three Sarvam AI products (`sarvam-105b`, `saaras:v4`, `bulbul:v4-flash`), in-process MCP v2, real Chrome 159 UI, and live public GitHub reading are verified end-to-end.** Remaining: Vercel preview deployment, 90s demo video, and final submission.
 
 | Milestone | State | Evidence or blocker | Next action |
 |---|---|---|---|
 | M0 Environment | Local pass | Node `v22.23.4`, npm `10.9.9`, `astro@7.5.3`, `@astrojs/starlight@0.43.4`, `@astrojs/react@7.1.11`, `@astrojs/vercel@12.0.3`, `@modelcontextprotocol/*@2.6.0`, `zod@4.6.7`. `.gitignore` & `.env.example` created. `npm run check` passed (0 errors, 0 warnings, 0 hints). | Optional: initialize Git locally if ready to publish. |
-| M1 Lesson and mentor | Live pass (smoke) | `git-github/pull-requests` lesson, `MentorPanel`, `MentorDrawer`, `sarvam-105b` adapter, and `POST /api/chat` verified offline, in real Chrome 159, and live (`sarvam-105b` HTTP 200, `finish_reason: stop`, `contentLen: 793`, `reasoning_tokens: 502` with `max_tokens: 800`; raised default to `1200`). | Exercise full `/api/chat` UI turn with live key enabled. |
+| M1 Lesson and mentor | Live pass | `sarvam-105b` + in-process MCP `get_lesson` **live pass** on `POST /api/chat` (`kn-IN`, HTTP 200, `5697ms`, `simulated: false`, `toolSelection: 'mcp-deterministic'`, exact Git terms preserved). Bumped `maxTokens` to `3072` and added safe partial-JSON extraction so truncated reasoning replies never leak raw JSON. | Deploy preview on Vercel and verify signed-out live turn. |
 | M2 Practice | Local pass | All 6 starred lessons written & validated into `src/generated/lessons.json`. Flagship Issue #17 `PracticeForm`, deterministic rubric, Attempt 1 vs Attempt 2 comparison, `devatlas.progress.v1` persistence & reset dialog implemented. Vitest `practice-progress.test.ts` (7/7 passed). | Run Playwright E2E once Chromium download succeeds. |
-| M3 Voice | Partial live pass | `VoiceRecorder` (`saaras:v4`) verified with offline fixtures; `SpeechPlayer` (`bulbul:v4-flash`, `kn-IN`, `simran_en_customer`, `mp3`) **live pass** (`HTTP 200`, `audios[0]` len `39012` base64 chars). Real browser mic capture test for `saaras:v4` still pending. | Record one real Kannada+English question via mic in browser with live key. |
-| M4 MCP and repository | Local pass | Real in-process MCP SDK v2 (`createMcpHandler` + `StreamableHTTPClientTransport` custom fetch) exposing `get_lesson`, `search_docs`, `get_repository_info`. `tests/unit/mcp-mentor.test.ts` (4/4 passed) and `tests/unit/repo-github.test.ts` (5/5 passed). `/explorer/` sample verified HTTP 200. Live public GitHub fetch pending manual check. | Test one real public GitHub repo online. |
+| M3 Voice | Live pass | `POST /api/speech` (`bulbul:v4-flash`, `kn-IN`, HTTP 200, `468ms`, `audioBase64Len: 42352`) and `POST /api/transcribe` (`saaras:v4`, `codemix`, `kn-IN`, HTTP 200, `374ms`, returned `'Git-ನಲ್ಲಿ branch ಯಾಕೆ ಬೇಕು?'` preserving both `Git` and `branch`) **both live pass** end-to-end. | Optionally test live mic capture on HTTPS Vercel preview. |
+| M4 MCP and repository | Live pass | Real in-process MCP SDK v2 (`get_lesson`, `search_docs`, `get_repository_info`) verified in unit tests + live `POST /api/chat` (`mcp-deterministic`). Live `POST /api/repository` against `octocat/Hello-World` **live pass** (HTTP 200, `1669ms`, `defaultBranch: 'master'`, `sample: false`). | Keep bundled sample as fallback if GitHub rate-limits. |
 | M5 Release | In progress | Offline checks passed (`check`, `test` 23/23, `build`, static bundle isolation) and real-browser verification passed in Chrome 159 via `agent-browser` (fixed `Attempt comparison` overwrite bug, duplicate `<h1>`, generic link labels, and button-row alignment). Remaining: live Sarvam checks, deployment, demo video, and submission. | Run bounded live smoke test (`ALLOW_LIVE_SMOKE=true`), deploy preview on Vercel, record demo. |
 
 ## Verification log (2026-12-25 IST)
@@ -32,6 +32,12 @@ Updated 25 December 2026 IST. Local V1 implementation complete across M0–M4, v
   - `bulbul:v4-flash` (`kn-IN`, `simran_en_customer`, `mp3`) -> HTTP 200, `audioCount: 1`, `firstAudioLen: 39012` base64 chars
 - Updated live hackathon rule observed on `sarvam.ai/year-end-hackathon#update`: **"Up to 5 posts count for points"** (supersedes earlier planning estimate of 2).
 - **Security action:** `.env.local` was previously tracked in commit `416fe51` (pushed to `origin/main`). Untracked locally via `git rm --cached .env.local`; owner must rotate the old key in Indus and scrub/recreate history before leaving the repo public.
+- Live end-to-end route tests (2026-12-25 IST, keys redacted):
+  - `POST /api/speech` (`bulbul:v4-flash`, `kn-IN`) -> HTTP 200, `468ms`, `audioBase64Len: 42352`
+  - `POST /api/transcribe` (`saaras:v4`, `codemix`, `kn-IN`, fed Bulbul MP3) -> HTTP 200, `374ms`, `'Git-ನಲ್ಲಿ branch ಯಾಕೆ ಬೇಕು?'` (`preservedGit: true`, `preservedBranch: true`)
+  - `POST /api/repository` (`octocat/Hello-World`) -> HTTP 200, `1669ms`, `defaultBranch: 'master'`, `sample: false`
+  - `POST /api/chat` (`sarvam-105b` + MCP `get_lesson`, `kn-IN`) -> HTTP 200, `5697ms`, `simulated: false`, `toolSelection: 'mcp-deterministic'` (caught truncation at `2048` due to Kannada reasoning tokens; raised to `3072` + added safe partial-JSON fallback)
+- Clean Git history rewritten and force-pushed (`a919112` + `0f78a89` on `origin/main`; zero `.env.local` in history; old key rotated by owner).
 - Re-ran `npm run check`, `npm test` (23/23), `npm run build` — **all exit 0** after fixes
 - `npx playwright install chromium` — **exit 1** (`cdn.playwright.dev` `ECONNRESET` / `ENOTFOUND`) — superseded for local visual/E2E verification by `agent-browser` + Chrome 159
 

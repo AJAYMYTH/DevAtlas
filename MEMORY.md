@@ -35,9 +35,8 @@
 - Truthful `README.md`, `.gitignore`, `.env.example`, and updated `STATUS.md`.
 
 ## Development Progress
-- **M0, M2, M4:** Local pass (verified via `npm run check`, `npm test`, `npm run build`, static bundle check, local HTTP smoke checks, and real Chrome 159 via `agent-browser`).
-- **M1 (`sarvam-105b`) & M3 TTS (`bulbul:v4-flash`):** Live smoke pass (`sarvam-105b` HTTP 200 `contentLen: 793` with `max_tokens: 800`, default bumped to `1200` for reasoning-token headroom; `bulbul:v4-flash` `kn-IN` HTTP 200 `firstAudioLen: 39012`).
-- **M3 STT (`saaras:v4`) & M5 Release:** Pending live mic test, key rotation + Git history cleanup for `.env.local` committed in `416fe51`, Vercel preview deployment, demo video, and final submission.
+- **M0–M4:** **Live pass** — all 3 Sarvam products verified end-to-end through DevAtlas API routes (`sarvam-105b` + MCP `get_lesson`, `bulbul:v4-flash` `kn-IN`, `saaras:v4` `codemix` `kn-IN` preserving `Git` & `branch`), plus live GitHub `octocat/Hello-World`, real Chrome 159 UI, and clean rewritten `origin/main` history (`a919112`, `0f78a89`).
+- **M5 Release:** Pending Vercel preview deployment (with WAF rate limiting & server env vars), 90s demo recording, and final submission before 29 Dec 2026 20:00 IST.
 
 ## Bug Fixes (Verified in Real Chrome 159 via `agent-browser`)
 - Fixed `PracticeForm.tsx` `handleCheck()`: preserving `firstAttempt` (`if (!firstAttempt)`) so clicking `Revise draft` no longer overwrites Attempt 1 and hides the **Attempt comparison** card.

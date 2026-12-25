@@ -36,7 +36,7 @@ async function checkChat() {
         { role: 'system', content: 'Explain one developer concept in plain English.' },
         { role: 'user', content: 'Why include a verification step in a pull request?' },
       ],
-      max_tokens: 800,
+      max_tokens: 2048,
       stream: false,
     }),
   });
