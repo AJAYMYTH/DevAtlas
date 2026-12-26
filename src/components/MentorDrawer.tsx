@@ -1,4 +1,5 @@
 import { useId, useRef } from 'react';
+import { MessageSquare, X } from 'lucide-react';
 import type { LessonId } from '@/lib/shared/contracts';
 import { LESSON_MAP } from '@/lib/shared/lessons-meta';
 import { MentorPanel } from './MentorPanel';
@@ -23,6 +24,7 @@ export function MentorDrawer({ lessonId }: MentorDrawerProps) {
   return (
     <>
       <button type="button" className="da-btn da-btn-sm" onClick={openPanel}>
+        <MessageSquare className="da-icon" aria-hidden="true" />
         Ask mentor about this lesson
       </button>
 
@@ -35,6 +37,7 @@ export function MentorDrawer({ lessonId }: MentorDrawerProps) {
             onClick={closePanel}
             aria-label="Close mentor panel"
           >
+            <X className="da-icon" aria-hidden="true" />
             Close
           </button>
         </div>

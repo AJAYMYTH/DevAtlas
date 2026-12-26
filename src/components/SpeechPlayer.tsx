@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { RotateCcw, Square, Volume2 } from 'lucide-react';
 import type { Language } from '@/lib/shared/contracts';
 import { SpeechResponseSchema } from '@/lib/shared/contracts';
 
@@ -8,24 +9,27 @@ interface SpeechPlayerProps {
 }
 
 /**
- * Strips code fences and URLs and trims cleanly at a sentence boundary <= 500 chars.
+ * Strips code fences and URLs and trims cleanly at a sentence boundary <= 320 chars
+ * for faster Bulbul synthesis and lower credit usage.
  */
 function prepareSpokenText(raw: string): string {
   const cleaned = raw
+    .replace(/^\s*\{\s*"answer"\s*:\s*"?/i, '')
     .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/`/g, '')
     .replace(/https?:\/\/\S+/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 
-  if (cleaned.length <= 500) return cleaned;
-  const slice = cleaned.slice(0, 500);
+  if (cleaned.length <= 320) return cleaned;
+  const slice = cleaned.slice(0, 320);
   const boundary = Math.max(
     slice.lastIndexOf('. '),
     slice.lastIndexOf('? '),
     slice.lastIndexOf('। '),
     slice.lastIndexOf('! ')
   );
-  return boundary > 120 ? slice.slice(0, boundary + 1).trim() : slice.trim();
+  return boundary > 80 ? slice.slice(0, boundary + 1).trim() : slice.trim();
 }
 
 function base64ToMp3Blob(b64: string): Blob {
@@ -40,6 +44,7 @@ function base64ToMp3Blob(b64: string): Blob {
 export function SpeechPlayer({ text, language }: SpeechPlayerProps) {
   const [status, setStatus] = useState<'idle' | 'loading' | 'playing' | 'blocked' | 'error'>('idle');
   const [message, setMessage] = useState('');
+  const [retryable, setRetryable] = useState(false);
   const [simulated, setSimulated] = useState(false);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -77,6 +82,7 @@ export function SpeechPlayer({ text, language }: SpeechPlayerProps) {
     }
     setStatus('idle');
     setMessage('');
+    setRetryable(false);
   }, [cacheKey]);
 
   const playUrl = async (url: string) => {
@@ -117,6 +123,7 @@ export function SpeechPlayer({ text, language }: SpeechPlayerProps) {
     }
 
     setStatus('loading');
+    setRetryable(false);
     const controller = new AbortController();
     abortRef.current = controller;
 
@@ -130,13 +137,22 @@ export function SpeechPlayer({ text, language }: SpeechPlayerProps) {
 
       if (!res.ok) {
         let errMsg = 'Voice playback is temporarily unavailable. The written answer remains available.';
+        let canRetry = false;
         try {
-          const errBody = (await res.json()) as { error?: { message?: string } };
+          const errBody = (await res.json()) as {
+            error?: { code?: string; message?: string; retryable?: boolean };
+          };
           if (errBody?.error?.message) errMsg = errBody.error.message;
+          if (errBody?.error?.retryable) canRetry = true;
+          if (errBody?.error?.code === 'TIMEOUT') {
+            errMsg = 'Voice playback timed out. You can press Retry audio or read the answer above.';
+            canRetry = true;
+          }
         } catch {
           // keep fallback
         }
         setStatus('error');
+        setRetryable(canRetry);
         setMessage(errMsg);
         return;
       }
@@ -203,11 +219,23 @@ export function SpeechPlayer({ text, language }: SpeechPlayerProps) {
       <div className="da-row">
         {status === 'playing' || status === 'loading' ? (
           <button type="button" className="da-btn da-btn-sm" onClick={handleStop}>
+            <Square className="da-icon" aria-hidden="true" />
             {status === 'loading' ? 'Cancel audio' : 'Stop audio'}
           </button>
         ) : (
           <button type="button" className="da-btn da-btn-sm" onClick={handleListen}>
-            {status === 'blocked' ? 'Play audio' : cacheRef.current?.key === cacheKey ? 'Replay answer' : 'Listen'}
+            {status === 'error' && retryable ? (
+              <RotateCcw className="da-icon" aria-hidden="true" />
+            ) : (
+              <Volume2 className="da-icon" aria-hidden="true" />
+            )}
+            {status === 'blocked'
+              ? 'Play audio'
+              : status === 'error' && retryable
+                ? 'Retry audio'
+                : cacheRef.current?.key === cacheKey
+                  ? 'Replay answer'
+                  : 'Listen'}
           </button>
         )}
         {simulated && <span className="da-badge da-badge-sample">Simulated audio</span>}

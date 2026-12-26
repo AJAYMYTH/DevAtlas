@@ -1,4 +1,5 @@
 import React, { useId, useRef, useState } from 'react';
+import { Send, X } from 'lucide-react';
 import {
   ChatResponseSchema,
   type ChatResponse,
@@ -9,6 +10,18 @@ import {
 import { ALL_LESSONS, LANGUAGE_HTML_ATTR, LANGUAGE_LABELS } from '@/lib/shared/lessons-meta';
 import { VoiceRecorder } from './VoiceRecorder';
 import { SpeechPlayer } from './SpeechPlayer';
+import { Dropdown } from './Dropdown';
+
+function formatCleanAnswer(raw: string): string {
+  const trimmed = raw.trim();
+  if (trimmed.startsWith('{') && /"answer"\s*:/.test(trimmed)) {
+    const m = trimmed.match(/"answer"\s*:\s*"((?:[^"\\]|\\.)*)(?:"|$)/);
+    if (m?.[1]) {
+      return m[1].replace(/\\"/g, '"').replace(/\\n/g, '\n').replace(/`/g, '').trim();
+    }
+  }
+  return trimmed.replace(/`/g, '');
+}
 
 interface MentorPanelProps {
   initialLessonId?: LessonId;
@@ -156,53 +169,38 @@ export function MentorPanel({
 
       <form onSubmit={handleSubmit} noValidate>
         {allowLessonSwitch && (
-          <div className="da-field">
-            <label htmlFor={`${baseId}-lesson`}>Lesson</label>
-            <select
-              id={`${baseId}-lesson`}
-              className="da-select"
-              value={lessonId}
-              onChange={(e) => setLessonId(e.target.value as LessonId)}
-            >
-              {ALL_LESSONS.map((l) => (
-                <option key={l.id} value={l.id}>
-                  {l.title}
-                </option>
-              ))}
-            </select>
-          </div>
+          <Dropdown<LessonId>
+            id={`${baseId}-lesson`}
+            label="Lesson"
+            value={lessonId}
+            options={ALL_LESSONS.map((l) => ({ value: l.id, label: l.title }))}
+            onChange={setLessonId}
+          />
         )}
 
         <div className="da-grid-2">
-          <div className="da-field">
-            <label htmlFor={`${baseId}-lang`}>Explanation language</label>
-            <select
-              id={`${baseId}-lang`}
-              className="da-select"
-              value={language}
-              onChange={(e) => setLanguage(e.target.value as Language)}
-            >
-              {(Object.keys(LANGUAGE_LABELS) as Language[]).map((code) => (
-                <option key={code} value={code}>
-                  {LANGUAGE_LABELS[code]}
-                </option>
-              ))}
-            </select>
-          </div>
+          <Dropdown<Language>
+            id={`${baseId}-lang`}
+            label="Explanation language"
+            value={language}
+            options={(Object.keys(LANGUAGE_LABELS) as Language[]).map((code) => ({
+              value: code,
+              label: LANGUAGE_LABELS[code],
+            }))}
+            onChange={setLanguage}
+          />
 
-          <div className="da-field">
-            <label htmlFor={`${baseId}-mode`}>Mentor style</label>
-            <select
-              id={`${baseId}-mode`}
-              className="da-select"
-              value={mode}
-              onChange={(e) => setMode(e.target.value as MentorMode)}
-            >
-              <option value="hint">Hint first</option>
-              <option value="explain">Explain clearly</option>
-              <option value="review">Review my draft</option>
-            </select>
-          </div>
+          <Dropdown<MentorMode>
+            id={`${baseId}-mode`}
+            label="Mentor style"
+            value={mode}
+            options={[
+              { value: 'hint', label: 'Hint first' },
+              { value: 'explain', label: 'Explain clearly' },
+              { value: 'review', label: 'Review my draft' },
+            ]}
+            onChange={setMode}
+          />
         </div>
 
         <VoiceRecorder
@@ -279,10 +277,12 @@ export function MentorPanel({
 
         <div className="da-row">
           <button type="submit" className="da-btn da-btn-primary" disabled={loading}>
+            <Send className="da-icon" aria-hidden="true" />
             {loading ? 'Looking up this lesson…' : 'Send question'}
           </button>
           {loading && (
             <button type="button" className="da-btn" onClick={handleCancel}>
+              <X className="da-icon" aria-hidden="true" />
               Cancel
             </button>
           )}
@@ -320,14 +320,14 @@ export function MentorPanel({
           </div>
 
           <p lang={langAttr} style={{ margin: '0.4rem 0 0.75rem 0', whiteSpace: 'pre-wrap' }}>
-            {reply.answer}
+            {formatCleanAnswer(reply.answer)}
           </p>
 
           <p lang={langAttr} style={{ margin: '0 0 0.65rem 0', fontWeight: 600 }}>
             Follow-up: {reply.followUp}
           </p>
 
-          <SpeechPlayer text={reply.answer} language={language} />
+          <SpeechPlayer text={formatCleanAnswer(reply.answer)} language={language} />
 
           {reply.sources.length > 0 && (
             <div style={{ marginTop: '0.85rem' }}>

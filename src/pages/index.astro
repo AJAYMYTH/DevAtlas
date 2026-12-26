@@ -1,5 +1,8 @@
 ---
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { ArrowRight, MessageSquare, Terminal } from 'lucide-react';
+import { ConceptVisual } from '@/components/ConceptVisual';
+import { PageMotion } from '@/components/PageMotion';
 import { STARTER_LESSONS } from '@/lib/shared/lessons-meta';
 ---
 
@@ -21,35 +24,149 @@ import { STARTER_LESSONS } from '@/lib/shared/lessons-meta';
   </nav>
 
   <section class="da-hero">
-    <p>
-      Open an unfamiliar repository, find its contribution rules, and explain a small change clearly so a maintainer can review it. Ask questions in Kannada, Hindi, or English while keeping technical terms exact.
+    <div class="da-hero-eyebrow">
+      <span class="da-badge da-badge-green">Sarvam 105B · Saaras · Bulbul</span>
+      <span class="da-badge">20 lessons · No sign-in</span>
+    </div>
+    <p class="da-hero-lead">
+      Open an unfamiliar repository, find its contribution rules, and explain a small change clearly so a maintainer can review it. Ask engineering questions in Kannada, Hindi, or English while keeping technical terms exact.
     </p>
-    <div class="da-row" style="margin-top: 1.25rem;">
-      <a href="/practice/first-pr/" class="da-btn da-btn-primary">Start "Your first pull request"</a>
-      <a href="/practice/simulator/" class="da-btn">Try engineering simulator</a>
-      <a href="/mentor/" class="da-btn">Ask the mentor</a>
+    <div class="da-row" style="margin-top: 1.5rem;">
+      <a href="/practice/first-pr/" class="da-btn da-btn-primary">
+        Start "Your first pull request"
+        <ArrowRight className="da-icon" aria-hidden="true" />
+      </a>
+      <a href="/practice/simulator/" class="da-btn">
+        <Terminal className="da-icon" aria-hidden="true" />
+        Try engineering simulator
+      </a>
+      <a href="/mentor/" class="da-btn">
+        <MessageSquare className="da-icon" aria-hidden="true" />
+        Ask the mentor
+      </a>
     </div>
   </section>
 
-  <div class="da-card">
-    <span class="da-badge da-badge-sample">Fictional sample · Issue #17</span>
-    <h2 style="font-size: 1.25rem; margin-top: 0.5rem;">The getting-started example points to a missing file</h2>
-    <p>
-      Compare a weak draft (<em>"Fixed docs."</em>) with your revised pull request description after inspecting a two-line diff and file tree.
-    </p>
-    <pre class="da-diff-block" aria-label="Sample diff preview"><span class="da-diff-del">- Open examples/start.py to see a greeting.</span><span class="da-diff-add">+ Open examples/hello.py to see a greeting.</span></pre>
+  <PageMotion client:load />
+
+  <!-- Composited Product UI Mockup centerpiece (DESIGN.md) -->
+  <div class="da-mockup-stage" aria-label="Preview of DevAtlas diff review and multilingual mentor">
+    <div class="da-mockup-pane da-mockup-pane-dark">
+      <div class="da-mockup-chrome">
+        <span class="da-mockup-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>README.md · Issue #17 sample</span>
+      </div>
+      <div class="da-mockup-body">
+        <pre class="da-diff-block" style="border:none;padding:0;background:transparent;"><span class="da-diff-del">- Open examples/start.py to see a greeting.</span><span class="da-diff-add">+ Open examples/hello.py to see a greeting.</span></pre>
+        <div class="da-row" style="margin-top: 1rem;">
+          <span class="da-badge" style="background:#262626;border-color:#3a3a3a;color:#d4d4d4;">tools: get_lesson (MCP)</span>
+          <span class="da-badge" style="background:rgba(62,207,142,0.14);border-color:#3ecf8e;color:#6ee7b7;">checks: 3/3 passed</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="da-mockup-pane">
+      <div class="da-mockup-chrome">
+        <span class="da-row" style="gap:0.4rem;">
+          <span class="da-dot-green" aria-hidden="true"></span>
+          <span>DevAtlas Mentor · kn-IN</span>
+        </span>
+        <span>sarvam-105b</span>
+      </div>
+      <div class="da-mockup-body">
+        <p lang="kn-IN" style="margin:0 0 0.65rem 0;font-size:0.9rem;font-weight:500;">
+          "Git ನಲ್ಲಿ branch ಯಾಕೆ ಬೇಕು?"
+        </p>
+        <p lang="kn-IN" style="margin:0;font-size:0.875rem;color:var(--da-text-muted);">
+          Branch ನಿಮ್ಮ ಕೆಲಸವನ್ನು ಪ್ರತ್ಯೇಕವಾಗಿಡುತ್ತದೆ. ಪ್ರತಿ pull request ನಿಮ್ಮ change branch ಮತ್ತು base branch ಅನ್ನು ಹೋಲಿಸುತ್ತದೆ.
+        </p>
+        <div class="da-row" style="margin-top:0.85rem;">
+          <span class="da-badge">Saaras v4 codemix</span>
+          <span class="da-badge">Bulbul MP3</span>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <section style="margin-top: 1.75rem;">
-    <h2>Core starter path (6 of 20 complete lessons)</h2>
-    <p class="da-hint">
+  <!-- Interactive 3D Isometric Concept Visuals (Hairline-style, zero WebGL) -->
+  <section class="da-section">
+    <h2 style="font-size:clamp(1.6rem,2.8vw,2.1rem);margin:0 0 0.45rem 0;">
+      Move your cursor to explore core concepts
+    </h2>
+    <p class="da-hint" style="margin-bottom:1.5rem;font-size:0.9375rem;">
+      Lightweight pointer-reactive isometric line visuals — no heavy WebGL bundle, accessible on every device.
+    </p>
+    <div class="da-grid-3">
+      <ConceptVisual
+        client:visible
+        kind="branches"
+        title="Branches & Base Branch"
+        caption="Isolate your PR changes on a focused branch while main moves forward."
+      />
+      <ConceptVisual
+        client:visible
+        kind="mcp"
+        title="Read-Only MCP Boundary"
+        caption="Sarvam 105B pulls approved lesson text strictly through get_lesson()."
+      />
+      <ConceptVisual
+        client:visible
+        kind="pr-checks"
+        title="Three-Step PR Review"
+        caption="Name the diff, explain user impact, and state your honest verification."
+      />
+    </div>
+  </section>
+
+  <!-- 3-column Ecosystem Overview with one inverted dark featured card -->
+  <section class="da-section">
+    <h2 style="font-size:clamp(1.75rem,3vw,2.25rem);margin:0 0 0.5rem 0;">
+      Built for everything between your first commit and shipping
+    </h2>
+    <p class="da-hint" style="margin-bottom:1.75rem;font-size:0.95rem;">
+      Six modules, interactive practice labs, and grounded multilingual mentorship on one clean canvas.
+    </p>
+    <div class="da-grid-3">
+      <article class="da-feature-card">
+        <div>
+          <span class="da-badge" style="margin-bottom:0.75rem;">Practice Lab</span>
+          <h3>Issue #17 PR Revision</h3>
+          <p>Draft a weak description, inspect the diff and tree, then compare Attempt 1 against your revised 3/3 attempt locally.</p>
+        </div>
+        <a href="/practice/first-pr/" class="da-btn da-btn-sm" style="align-self:flex-start;">Open PR lab</a>
+      </article>
+
+      <article class="da-feature-card da-feature-card-dark">
+        <div>
+          <span class="da-badge da-badge-green" style="margin-bottom:0.75rem;">Sarvam AI + MCP</span>
+          <h3>Multilingual Mentor</h3>
+          <p>Ask in Kannada, Hindi, or English by typing or voice. Grounded via an in-process read-only MCP tool lookup with exact Git terms kept intact.</p>
+        </div>
+        <a href="/mentor/" class="da-btn da-btn-on-dark da-btn-sm" style="align-self:flex-start;">Open mentor</a>
+      </article>
+
+      <article class="da-feature-card">
+        <div>
+          <span class="da-badge" style="margin-bottom:0.75rem;">4 Scenarios</span>
+          <h3>Engineering Simulator</h3>
+          <p>Practice production 500 errors, failed CI lockfile builds, shared branch merge decisions, and reviewing AI-generated code.</p>
+        </div>
+        <a href="/practice/simulator/" class="da-btn da-btn-sm" style="align-self:flex-start;">Launch simulator</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- Core Starter Path -->
+  <section class="da-section">
+    <h2 style="font-size:clamp(1.5rem,2.5vw,2rem);margin:0 0 0.4rem 0;">Core starter path (6 of 20 complete lessons)</h2>
+    <p class="da-hint" style="font-size:0.9375rem;">
       No account needed. Progress stays on your device. Browse all 20 lessons across 6 modules in the sidebar or <a href="/progress/">on the Progress page</a>.
     </p>
     <ul class="da-lesson-list">
       {STARTER_LESSONS.map((lesson, idx) => (
         <li class="da-lesson-item">
           <div>
-            <a href={lesson.href} style="font-weight: 600;">
+            <a href={lesson.href} style="font-weight: 500; text-decoration: none;">
               {idx + 1}. {lesson.title}
             </a>
             <p class="da-hint" style="margin: 0.15rem 0 0 0;">{lesson.task}</p>

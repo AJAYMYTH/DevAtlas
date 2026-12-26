@@ -1,4 +1,5 @@
 import React, { useId, useState } from 'react';
+import { FolderOpen, Search } from 'lucide-react';
 import { RepositoryResponseSchema, type RepositoryResponse } from '@/lib/shared/contracts';
 import { SAMPLE_REPOSITORY } from '@/lib/shared/practice';
 import { normalizeGitHubRepo } from '@/lib/shared/repo';
@@ -119,9 +120,11 @@ export function RepositoryView() {
 
           <div className="da-row">
             <button type="submit" className="da-btn da-btn-primary" disabled={loading}>
+              <Search className="da-icon" aria-hidden="true" />
               {loading ? 'Reading public metadata…' : 'Inspect repository'}
             </button>
             <button type="button" className="da-btn" onClick={handleOpenSample}>
+              <FolderOpen className="da-icon" aria-hidden="true" />
               Open Issue 17 sample
             </button>
           </div>

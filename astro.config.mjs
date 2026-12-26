@@ -13,6 +13,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'DevAtlas',
+      favicon: '/favicon.svg',
       description:
         'Practice writing a credible first open-source pull request with multilingual guidance in Kannada, Hindi, or English.',
       defaultLocale: 'root',
@@ -93,6 +94,25 @@ export default defineConfig({
         {
           tag: 'meta',
           attrs: { name: 'color-scheme', content: 'light dark' },
+        },
+        {
+          tag: 'link',
+          attrs: { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
+        },
+        {
+          tag: 'link',
+          attrs: {
+            rel: 'preconnect',
+            href: 'https://fonts.gstatic.com',
+            crossorigin: 'anonymous',
+          },
+        },
+        {
+          tag: 'link',
+          attrs: {
+            rel: 'stylesheet',
+            href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500&family=Noto+Sans+Kannada:wght@400;500&display=swap',
+          },
         },
       ],
       pagefind: true,

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { BookOpen, CheckCircle2, MessageSquare } from 'lucide-react';
 import { SIMULATIONS } from '@/lib/shared/simulator';
 import { loadProgress, recordSimulationPass } from '@/lib/shared/progress';
 import type { SimulationId } from '@/lib/shared/contracts';
@@ -117,6 +118,7 @@ export function SimulatorLab() {
             disabled={!choice}
             onClick={handleCheck}
           >
+            <CheckCircle2 className="da-icon" aria-hidden="true" />
             Check decision
           </button>
           <button
@@ -124,9 +126,11 @@ export function SimulatorLab() {
             className="da-btn"
             onClick={() => setShowMentor((v) => !v)}
           >
+            <MessageSquare className="da-icon" aria-hidden="true" />
             {showMentor ? 'Hide mentor' : 'Ask Sarvam mentor'}
           </button>
           <a href={scenario.lessonHref} className="da-btn da-btn-sm">
+            <BookOpen className="da-icon" aria-hidden="true" />
             Read related lesson
           </a>
         </div>

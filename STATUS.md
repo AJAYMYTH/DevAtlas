@@ -16,6 +16,14 @@ Updated 26 December 2026 IST (Day 2). **Live on Vercel at `https://devatlas-thre
 - `ASTRO_TELEMETRY_DISABLED=1 XDG_CONFIG_HOME=/tmp/xdg-config npm run check` — **exit 0** (`20 published lesson(s)`, `43 files`, **0 errors, 0 warnings, 0 hints**)
 - `npm test` — **exit 0** (`4/4` files, **`24/24` tests passed** including backwards-compatible `simulations` persistence in `devatlas.progress.v1`)
 - `ASTRO_TELEMETRY_DISABLED=1 XDG_CONFIG_HOME=/tmp/xdg-config npm run build` — **exit 0** (`28` static HTML routes prerendered, Pagefind indexed `28` files in `51ms`, Vercel bundle built in `4.20s`)
+- **UI redesign from `DESIGN.md` (2026-12-26 IST):**
+  - Applied monochrome white / `#fafafa` / `#1c1c1c` canvas ladder + single signature emerald `#3ecf8e` primary (with `#171717` ink on green CTAs) + Inter weight-500 tight-tracked display headings with Noto Sans Kannada/Devanagari fallbacks (`astro.config.mjs`, `src/styles/custom.css`).
+  - Redesigned `/` (`src/pages/index.astro`) with editorial hero, composited two-pane DevAtlas UI mockup (dark diff + MCP pane + light Kannada mentor pane), 3-column ecosystem grid with one dark `#1c1c1c` featured card, and clean starter path.
+  - Redesigned multi-column footer (`src/components/SiteFooter.astro`), keeping single `<footer>` landmark.
+  - Fixed live mentor JSON leak (`sarvam.ts`, `MentorPanel.tsx`, `SpeechPlayer.tsx`): plain-text prompt + unclosed JSON extraction + backtick stripping; verified live `POST /api/chat` (`kn-IN`, `4710ms`, `hasRawJson: false`, `hasBackticks: false`).
+  - Fixed `/api/transcribe` `503` UI handling (`VoiceRecorder.tsx`) and `/api/speech` `504` timeout + explicit `Retry audio` UX (`25_000ms` timeout, `<= 320` char sentence summary).
+  - Visually inspected real Chrome 159 screenshots (`home-polish-light.png`, `home-polish-dark.png`, `practice-light-design.png`); verified dark-mode secondary buttons (`bg: rgb(36, 36, 36)`, `color: rgb(245, 245, 245)`, `border: rgb(63, 63, 63)`), `/favicon.svg`, Lucide icons, `anime.js` motion, `transition.dev`-style drawer/nav transitions, 3 pointer-reactive isometric 3D SVG concept visuals, `h1Count: 1`, and `overflow: false` at `360px` across `/`, `/practice/first-pr/`, `/practice/simulator/`, `/mentor/`.
+  - Re-ran `npm run check` (`45 files`, 0 errors/warnings/hints), `npm test` (`24/24`), and `npm run build` (`28 HTML files`, Vercel bundle ready).
 - Real Chrome 159 (`agent-browser` session `devatlas-day2`):
   - Verified `/practice/simulator/` (`1. Production`, `2. CI/CD`, `3. Git`, `4. AI-Assisted`), solved `prod-500` -> `Scenarios solved: 1/4`, `Good engineering call!`
   - Verified `/progress/` persisted `Lessons completed: 0 of 20`, `Simulator scenarios: 1 of 4`, `Curriculum by module`

@@ -102,6 +102,22 @@ describe('Sarvam adapters (T02, T06, T11)', () => {
     expect(truncated.answer).toBe('Branch keeps work separate.');
     expect(truncated.answer).not.toContain('{"answer"');
 
+    // Exact unclosed JSON string case observed in live Kannada reply
+    const unclosed = parseMentorModelContent(
+      '{"answer":"ಮೊದಲು, branch ಇಲ್ಲದೆ ಎಲ್ಲಾ changes `main` ನಲ್ಲಿ ಸೇರುತ್ತವೆ.',
+      'kn-IN'
+    );
+    expect(unclosed.answer).toBe('ಮೊದಲು, branch ಇಲ್ಲದೆ ಎಲ್ಲಾ changes main ನಲ್ಲಿ ಸೇರುತ್ತವೆ.');
+    expect(unclosed.answer).not.toContain('{"answer"');
+    expect(unclosed.answer).not.toContain('`');
+
+    const plainWithFollow = parseMentorModelContent(
+      'A branch keeps your changes separate from main.\nFollow-up: Which branch are you working on?',
+      'en-IN'
+    );
+    expect(plainWithFollow.answer).toBe('A branch keeps your changes separate from main.');
+    expect(plainWithFollow.followUp).toBe('Which branch are you working on?');
+
     expect(() => parseMentorModelContent('   ', 'en-IN')).toThrow(SarvamError);
   });
 

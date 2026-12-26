@@ -18,18 +18,53 @@ const lessonId = isLessonPage ? (pathname as LessonId) : null;
   </div>
 )}
 
-<div class="da-footer-bar">
-  <nav class="da-footer-links" aria-label="Workspace links">
-    <a href="/">Home</a>
-    <a href="/git-github/pull-requests/">Learn</a>
-    <a href="/practice/first-pr/">Practice</a>
-    <a href="/practice/simulator/">Simulator</a>
-    <a href="/mentor/">Mentor</a>
-    <a href="/explorer/">Explore</a>
-    <a href="/progress/">Progress</a>
-    <a href="/privacy/">Privacy</a>
-  </nav>
-  <span>DevAtlas V1 — Local practice only. No GitHub writes, no account required.</span>
+<div class="da-footer">
+  <div class="da-footer-grid">
+    <div>
+      <div class="da-row" style="gap: 0.45rem; margin-bottom: 0.5rem;">
+        <span class="da-dot-green" aria-hidden="true"></span>
+        <strong style="color: var(--da-text); font-weight: 600;">DevAtlas</strong>
+      </div>
+      <p class="da-hint" style="max-width: 28ch;">
+        Practical developer workflows and multilingual engineering mentorship. No accounts required.
+      </p>
+    </div>
+
+    <div>
+      <h4>Learn</h4>
+      <ul>
+        <li><a href="/mindset/problem-solving/">Developer Mindset</a></li>
+        <li><a href="/developer-tools/terminal/">Developer Tools</a></li>
+        <li><a href="/git-github/pull-requests/">Git &amp; GitHub</a></li>
+        <li><a href="/open-source/contributing/">Open Source</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4>Practice</h4>
+      <ul>
+        <li><a href="/practice/first-pr/">First PR Lab</a></li>
+        <li><a href="/practice/simulator/">Engineering Simulator</a></li>
+        <li><a href="/explorer/">Repo Explorer</a></li>
+        <li><a href="/mentor/">Multilingual Mentor</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4>Workspace</h4>
+      <ul>
+        <li><a href="/progress/">Progress</a></li>
+        <li><a href="/privacy/">Privacy &amp; Data</a></li>
+        <li><a href="/technology-stacks/architecture/">Stack Trade-offs</a></li>
+        <li><a href="/ai/mcp/">MCP Architecture</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="da-footer-bottom">
+    <span>DevAtlas V1 — Local practice only. No GitHub writes performed.</span>
+    <span>Built for the Sarvam Year-End Hackathon 2026</span>
+  </div>
 </div>
 
 <Default><slot /></Default>

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { CheckCircle2, Circle } from 'lucide-react';
 import type { LessonId } from '@/lib/shared/contracts';
 import { loadProgress, markLessonComplete } from '@/lib/shared/progress';
 
@@ -28,9 +29,13 @@ export function LessonCompleteButton({ lessonId }: LessonCompleteButtonProps) {
   return (
     <div className="da-row">
       {completed ? (
-        <span className="da-badge da-badge-pass">Lesson completed</span>
+        <span className="da-badge da-badge-pass">
+          <CheckCircle2 className="da-icon" style={{ width: 14, height: 14 }} aria-hidden="true" />
+          Lesson completed
+        </span>
       ) : (
         <button type="button" className="da-btn da-btn-sm" onClick={handleMark}>
+          <Circle className="da-icon" aria-hidden="true" />
           Mark lesson complete
         </button>
       )}

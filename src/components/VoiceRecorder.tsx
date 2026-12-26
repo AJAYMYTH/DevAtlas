@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { Mic, MicOff, Square, X } from 'lucide-react';
 import type { Language } from '@/lib/shared/contracts';
 import { TranscribeResponseSchema } from '@/lib/shared/contracts';
 
@@ -31,7 +32,7 @@ export function VoiceRecorder({
   onFallbackFocus,
   disabled = false,
 }: VoiceRecorderProps) {
-  const [status, setStatus] = useState<'idle' | 'recording' | 'transcribing' | 'error'>('idle');
+  const [status, setStatus] = useState<'idle' | 'recording' | 'transcribing' | 'error' | 'unavailable'>('idle');
   const [secondsLeft, setSecondsLeft] = useState(MAX_SECONDS);
   const [feedback, setFeedback] = useState<string>('');
   const [disclosureOpen, setDisclosureOpen] = useState(false);
@@ -100,13 +101,15 @@ export function VoiceRecorder({
 
         if (!res.ok) {
           let message = 'Voice transcription is temporarily unavailable. You can type your question here.';
+          let isUnavailable = res.status === 503;
           try {
-            const errBody = (await res.json()) as { error?: { message?: string } };
+            const errBody = (await res.json()) as { error?: { code?: string; message?: string } };
             if (errBody?.error?.message) message = errBody.error.message;
+            if (errBody?.error?.code === 'UNAVAILABLE') isUnavailable = true;
           } catch {
             // keep safe fallback
           }
-          setStatus('error');
+          setStatus(isUnavailable ? 'unavailable' : 'error');
           setFeedback(message);
           onFallbackFocus?.();
           return;
@@ -253,6 +256,7 @@ export function VoiceRecorder({
               className="da-btn da-btn-primary da-btn-sm"
               onClick={stopRecording}
             >
+              <Square className="da-icon" aria-hidden="true" />
               Stop recording ({secondsLeft}s left)
             </button>
             <button
@@ -260,12 +264,23 @@ export function VoiceRecorder({
               className="da-btn da-btn-sm"
               onClick={cancelAll}
             >
+              <X className="da-icon" aria-hidden="true" />
               Cancel
             </button>
           </>
         ) : status === 'transcribing' ? (
           <button type="button" className="da-btn da-btn-sm" onClick={cancelAll}>
+            <X className="da-icon" aria-hidden="true" />
             Cancel transcription
+          </button>
+        ) : status === 'unavailable' ? (
+          <button
+            type="button"
+            className="da-btn da-btn-sm"
+            disabled
+          >
+            <MicOff className="da-icon" aria-hidden="true" />
+            Voice input unavailable
           </button>
         ) : (
           <>
@@ -275,6 +290,7 @@ export function VoiceRecorder({
               disabled={disabled}
               onClick={() => setDisclosureOpen(true)}
             >
+              <Mic className="da-icon" aria-hidden="true" />
               Speak question
             </button>
             {disclosureOpen && (
@@ -303,7 +319,7 @@ export function VoiceRecorder({
           className="da-hint"
           style={{
             marginTop: '0.4rem',
-            color: status === 'error' ? 'var(--da-danger)' : 'var(--da-text-muted)',
+            color: status === 'error' || status === 'unavailable' ? 'var(--da-danger)' : 'var(--da-text-muted)',
           }}
         >
           {feedback}
