@@ -1,30 +1,43 @@
 # DevAtlas
 
-Practice writing a credible first open-source pull request with multilingual guidance in Kannada, Hindi, or English.
+An open-source, multilingual developer learning platform helping beginners move from writing code to shipping credible pull requests and engineering decisions.
 
-> **Status note:** Built locally for the Sarvam Year-End Hackathon 2026 (proposed track: **Learn a New Skill**). Replace public demo links only after deployment and live verification are complete.
+**Live site:** [devatlas-three.vercel.app](https://devatlas-three.vercel.app) · **Repo:** [AJAYMYTH/DevAtlas](https://github.com/AJAYMYTH/DevAtlas)
 
-## Try it locally in two minutes
+> Built for the **Sarvam Year-End Hackathon 2026** (track: **Learn a New Skill**). Live AI calls are verified against Sarvam APIs locally; production keeps `AI_ENABLED=false` until Vercel WAF rate limits and server env vars are enabled by the owner.
 
-1. Open the home page and start **Your first pull request** (`/practice/first-pr/`).
-2. Read Issue #17 (a fictional sample where `README.md` points to a missing file).
-3. Try a weak draft (`"Fixed docs."`), inspect both the **diff** and **file tree**, and revise your draft and choices.
-4. Compare Attempt 1 against your revised attempt. No external GitHub pull request is created.
+## Try it in two minutes
 
-## What is implemented
+1. Open [First PR Practice](https://devatlas-three.vercel.app/practice/first-pr/) and read fictional **Issue #17**.
+2. Try the weak draft (`"Fixed docs."`), inspect both the **diff** and **file tree**, and revise your draft and checks.
+3. Compare **Attempt 1 (`0/3`)** against your revised attempt (`3/3`). No external GitHub PR is created.
+4. Explore the [Engineering Simulator](https://devatlas-three.vercel.app/practice/simulator/) for 4 realistic decisions (`500` API errors, failed CI/CD lockfile, `merge` vs `rebase`, AI-generated code review).
+5. Ask a question in **Kannada, Hindi, or English** via `/mentor/` (or from any lesson drawer).
+
+## Verified features
 
 | Area | Status | Evidence / Entry point |
 |---|---|---|
-| 6 starter lessons + Pagefind search | Implemented & built | `src/content/docs/`, `scripts/build-index.mjs` |
-| Flagship Issue #17 PR practice & comparison | Implemented & tested offline | `src/components/PracticeForm.tsx`, `src/lib/shared/practice.ts` |
-| Device progress (`devatlas.progress.v1`) | Implemented & tested offline | `src/lib/shared/progress.ts`, `src/components/ProgressView.tsx` |
-| Sarvam 105B mentor adapter (`POST /api/chat`) | Implemented & mocked (live check pending owner opt-in) | `src/lib/server/sarvam.ts`, `src/lib/server/mentor.ts` |
-| Saaras v4 voice input (`POST /api/transcribe`) | Implemented & mocked (live mic test pending) | `src/components/VoiceRecorder.tsx`, `src/pages/api/transcribe.ts` |
-| Bulbul v4-flash playback (`POST /api/speech`) | Implemented & mocked (live audio test pending) | `src/components/SpeechPlayer.tsx`, `src/pages/api/speech.ts` |
-| In-process read-only MCP server & client | Implemented & verified with SDK v2 | `src/lib/server/mcp.ts`, `tests/unit/mcp-mentor.test.ts` |
-| Public GitHub Repo Explorer (`POST /api/repository`) | Implemented & unit tested (sample built in) | `src/lib/server/github.ts`, `src/components/RepositoryView.tsx` |
+| **20 complete lessons across 6 modules** + Pagefind search | Built & indexed (`28 HTML files`) | `src/content/docs/`, `scripts/build-index.mjs` |
+| **Issue #17 PR practice** + Attempt 1 vs. 2 comparison | Verified in Chrome 159 & unit tests | `src/components/PracticeForm.tsx`, `src/lib/shared/practice.ts` |
+| **Engineering Simulator** (4 interactive scenarios) | Verified in Chrome 159 & unit tests | `src/components/SimulatorLab.tsx`, `src/lib/shared/simulator.ts` |
+| **Sarvam 105B mentor** (`POST /api/chat` + MCP `get_lesson`) | **Live pass** (`kn-IN`, HTTP `200`, `5697ms`) | `src/lib/server/sarvam.ts`, `src/lib/server/mentor.ts` |
+| **Saaras v4 voice input** (`POST /api/transcribe`, `codemix`) | **Live pass** (`kn-IN`, HTTP `200`, `374ms`, preserved `Git` & `branch`) | `src/components/VoiceRecorder.tsx`, `src/pages/api/transcribe.ts` |
+| **Bulbul v4-flash playback** (`POST /api/speech`, `mp3`) | **Live pass** (`kn-IN`, HTTP `200`, `468ms`) | `src/components/SpeechPlayer.tsx`, `src/pages/api/speech.ts` |
+| **In-process read-only MCP server** (`@modelcontextprotocol/*` v2) | Verified (`get_lesson`, `search_docs`, `get_repository_info`) | `src/lib/server/mcp.ts`, `tests/unit/mcp-mentor.test.ts` |
+| **Public GitHub Repo Explorer** + root orientation signals | **Live pass** (`octocat/Hello-World`, HTTP `200`, `1669ms`) | `src/lib/server/github.ts`, `src/components/RepositoryView.tsx` |
+| **On-device progress** (`devatlas.progress.v1`) | Verified across 20 lessons, 4 sims, PR exercise | `src/lib/shared/progress.ts`, `src/components/ProgressView.tsx` |
 
-*No OSSIES integration, accounts, payments, or GitHub write operations are included in V1.*
+*Intentionally kept out of V1: user accounts, databases, payments, ads, and OSSIES integration (V2 boundary in `docs/14-OSSIES.md`).*
+
+## Curriculum (20 complete lessons)
+
+1. **Developer Mindset:** `problem-solving`, `debugging`, `reading-docs`
+2. **Developer Tools:** `terminal`, `linux`, `editors`, `packages`
+3. **Git & GitHub:** `basics`, `branches`, `pull-requests`, `reviews`
+4. **Open Source:** `discovery`, `contributing`, `maintaining`
+5. **Stacks & Engineering:** `architecture`, `testing`, `ci-cd`, `deployment`
+6. **AI & MCP Engineering:** `coding-agents`, `mcp`
 
 ## Local setup
 
@@ -36,21 +49,19 @@ cp -n .env.example .env.local
 npm run dev
 ```
 
-Without credentials (`AI_ENABLED=false`), all six starter lessons, search, the Issue #17 PR practice exercise, Attempt 1 vs. Attempt 2 comparison, on-device progress, and the bundled sample repository work fully offline.
+Without credentials (`AI_ENABLED=false`), all 20 lessons, search, Issue #17 PR practice, the 4-scenario Engineering Simulator, on-device progress, and the bundled sample repository work completely offline.
 
 To enable live Sarvam calls locally, configure `SARVAM_API_KEY` in the ignored `.env.local` file and set `AI_ENABLED=true`. Never commit API keys or prefix them with `PUBLIC_`.
 
 ## Verification commands
 
 ```bash
-npm run check       # Rebuild index, validate 6 starter lessons, run astro check
-npm test            # Run Vitest unit & real in-process MCP SDK v2 tests (offline)
-npm run build       # Rebuild index, prerender static pages, bundle Vercel API routes + Pagefind
-npx playwright install chromium
-npm run test:e2e    # Run browser E2E suite against explicit local fixtures
+npm run check       # Rebuild index, validate all 20 lessons, run astro check (0 errors)
+npm test            # Run Vitest unit & real in-process MCP SDK v2 tests (24/24 passed)
+npm run build       # Rebuild index, prerender 28 HTML pages, Pagefind + Vercel bundle
 ```
 
-Opt-in bounded live smoke test (spends a small number of Sarvam credits; logs only status/model/latency):
+Opt-in bounded live smoke test (spends minimal Sarvam credits; logs status/model/latency only):
 
 ```bash
 ALLOW_LIVE_SMOKE=true node --env-file=.env.local scripts/smoke-live.mjs
@@ -58,14 +69,14 @@ ALLOW_LIVE_SMOKE=true node --env-file=.env.local scripts/smoke-live.mjs
 
 ## Architecture and privacy
 
-- Lesson pages are static pre-rendered Astro Starlight documents with Pagefind search.
-- Four dynamic server routes (`/api/chat`, `/api/transcribe`, `/api/speech`, `/api/repository`) use `export const prerender = false` and enforce origin checks, JSON/media validation, body limits, per-process rate limits, and `Cache-Control: no-store`.
+- Static pre-rendered Astro Starlight lessons + small React islands + Pagefind search.
+- Four dynamic server routes (`/api/chat`, `/api/transcribe`, `/api/speech`, `/api/repository`) use `export const prerender = false`, origin validation, strict Zod validation, body caps, per-process rate limits, and `Cache-Control: no-store`.
 - Server modules (`src/lib/server/`) and secrets are excluded from client bundles.
-- Mentor tool access runs through an in-process `@modelcontextprotocol/server` + `@modelcontextprotocol/client` v2 exchange with strict allowlisting (`get_lesson`, `search_docs`, `get_repository_info`).
-- Browser storage keeps only completed lesson IDs, best structured check score (`0–3`), and timestamp under `devatlas.progress.v1`. No audio, transcripts, PR drafts, or emails are persisted.
+- Mentor tool access runs through an in-process MCP v2 client/server exchange with strict read-only allowlisting (`get_lesson`, `search_docs`, `get_repository_info`).
+- Browser storage persists only completed lesson IDs, solved simulator IDs, best PR check score (`0–3`), and timestamp under `devatlas.progress.v1`. No audio, transcripts, drafts, or emails are persisted.
 - Test fixtures require `DEVATLAS_TEST_FIXTURE=true` and are strictly disabled when `NODE_ENV === "production"`.
-- For public Vercel deployments, configure Vercel WAF rate limiting in addition to the app's in-process sliding window limiter.
+- Progress counts reflect local practice completion only—not employability or external contribution status.
 
 ## Hackathon
 
-Built for the **Sarvam Year-End Hackathon 2026** (proposed track: **Learn a New Skill**).
+Built for the **Sarvam Year-End Hackathon 2026** under **Learn a New Skill**.

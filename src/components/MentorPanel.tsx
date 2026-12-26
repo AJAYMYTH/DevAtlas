@@ -6,7 +6,7 @@ import {
   type LessonId,
   type MentorMode,
 } from '@/lib/shared/contracts';
-import { LANGUAGE_HTML_ATTR, LANGUAGE_LABELS, STARTER_LESSONS } from '@/lib/shared/lessons-meta';
+import { ALL_LESSONS, LANGUAGE_HTML_ATTR, LANGUAGE_LABELS } from '@/lib/shared/lessons-meta';
 import { VoiceRecorder } from './VoiceRecorder';
 import { SpeechPlayer } from './SpeechPlayer';
 
@@ -43,7 +43,7 @@ export function MentorPanel({
   const reqSeqRef = useRef(0);
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
 
-  const activeLesson = STARTER_LESSONS.find((l) => l.id === lessonId) ?? STARTER_LESSONS[4];
+  const activeLesson = ALL_LESSONS.find((l) => l.id === lessonId) ?? ALL_LESSONS[0];
 
   const handleSubmit = async (ev?: React.SyntheticEvent<HTMLFormElement>) => {
     ev?.preventDefault();
@@ -164,7 +164,7 @@ export function MentorPanel({
               value={lessonId}
               onChange={(e) => setLessonId(e.target.value as LessonId)}
             >
-              {STARTER_LESSONS.map((l) => (
+              {ALL_LESSONS.map((l) => (
                 <option key={l.id} value={l.id}>
                   {l.title}
                 </option>

@@ -83,6 +83,20 @@ const LESSON_ALIASES = {
     'रिव्यू',
     'समीक्षा',
   ],
+  'mindset/debugging': ['debugging', 'minimal reproduction', 'error', 'ಡಿಬಗ್', 'डिबगिंग'],
+  'mindset/reading-docs': ['documentation', 'version', 'prerequisites', 'ದಾಖಲೆ', 'डॉक्यूमेंटेशन'],
+  'developer-tools/linux': ['linux', 'permission', 'path', 'sudo', 'chmod', 'ಲಿನಕ್ಸ್', 'लिनक्स'],
+  'developer-tools/editors': ['breakpoint', 'debugger', 'vs code', 'ide', 'ಬ್ರೇಕ್‌ಪಾಯಿಂಟ್', 'ब्रेकपॉइंट'],
+  'developer-tools/packages': ['lockfile', 'npm ci', 'package.json', 'lock', 'ಪ್ಯಾಕೇಜ್', 'पैकेज'],
+  'git-github/basics': ['working tree', 'index', 'staging', 'commit', 'git status', 'ಕಮಿಟ್', 'कमिट'],
+  'open-source/discovery': ['maintenance', 'repository', 'discover', 'ರೆಪೊಸಿಟರಿ', 'रिपॉज़िटरी'],
+  'open-source/maintaining': ['maintainer', 'license', 'contributing', 'release', 'ಮೇಂಟೇನರ್', 'मेंटेनर'],
+  'technology-stacks/architecture': ['stack', 'architecture', 'database', 'redis', 'vercel', 'ಆರ್ಕಿಟೆಕ್ಚರ್', 'आर्किटेक्चर'],
+  'engineering/testing': ['unit test', 'regression', 'vitest', 'ಟೆಸ್ಟ್', 'टेस्टिंग'],
+  'engineering/ci-cd': ['ci/cd', 'github actions', 'pipeline', 'failed build', 'ಪೈಪ್‌ಲೈನ್', 'पाइपलाइन'],
+  'engineering/deployment': ['deployment', 'rollback', '500', 'production', 'ಡಿಪ್ಲಾಯ್‌ಮೆಂಟ್', 'डिप्लॉयमेंट'],
+  'ai/coding-agents': ['coding agent', 'ai review', 'diff', 'hallucination', 'ಏಜೆಂಟ್', 'एजेंट'],
+  'ai/mcp': ['mcp', 'model context protocol', 'tool call', 'read-only', 'ಟೂಲ್', 'टूल'],
 };
 
 function parseFrontmatter(raw) {

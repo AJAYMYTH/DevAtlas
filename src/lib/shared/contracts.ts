@@ -8,12 +8,36 @@ export type MentorMode = z.infer<typeof MentorModeSchema>;
 
 export const PUBLISHED_LESSON_IDS = [
   'mindset/problem-solving',
+  'mindset/debugging',
+  'mindset/reading-docs',
   'developer-tools/terminal',
+  'developer-tools/linux',
+  'developer-tools/editors',
+  'developer-tools/packages',
+  'git-github/basics',
   'git-github/branches',
-  'open-source/contributing',
   'git-github/pull-requests',
   'git-github/reviews',
+  'open-source/discovery',
+  'open-source/contributing',
+  'open-source/maintaining',
+  'technology-stacks/architecture',
+  'engineering/testing',
+  'engineering/ci-cd',
+  'engineering/deployment',
+  'ai/coding-agents',
+  'ai/mcp',
 ] as const;
+
+export const SIMULATION_IDS = [
+  'prod-500',
+  'failed-ci',
+  'branch-merge-rebase',
+  'ai-review',
+] as const;
+
+export const SimulationIdSchema = z.enum(SIMULATION_IDS);
+export type SimulationId = z.infer<typeof SimulationIdSchema>;
 
 export const LessonIdSchema = z.enum(PUBLISHED_LESSON_IDS);
 export type LessonId = z.infer<typeof LessonIdSchema>;
@@ -186,6 +210,7 @@ export const ProgressStateSchema = z
         'first-pr': PracticeResultSchema.optional(),
       })
       .strict(),
+    simulations: z.array(SimulationIdSchema).optional(),
     updatedAt: z.string().min(1),
   })
   .strict();

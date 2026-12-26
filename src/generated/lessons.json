@@ -2,6 +2,129 @@
   "version": 1,
   "lessons": [
     {
+      "id": "ai/coding-agents",
+      "title": "Review AI-generated code carefully",
+      "description": "Verify AI-authored changes with tests, diffs, and edge cases before trusting or merging them.",
+      "href": "/ai/coding-agents/",
+      "headings": [
+        "Why it matters",
+        "Example",
+        "Typical mistake",
+        "Exercise",
+        "Further reading and next step"
+      ],
+      "commands": [],
+      "aliases": [
+        "coding agent",
+        "ai review",
+        "diff",
+        "hallucination",
+        "ಏಜೆಂಟ್",
+        "एजेंट"
+      ],
+      "summary": "Coding agents speed up scaffolding, refactoring, and debugging—but you are the engineer responsible for every line that reaches users.\n\nWhy it matters\n\nAI-generated code often looks clean on the surface while missing subtle edge cases: default URL ports (`:443`), overwritten React state after reset, truncated reasoning tokens, or overly broad permissions.\n\nExample\n\nWhen reviewing an agent's diff, check four things:\n\n1. Scope: Did it change only what you asked, without sneaking in extra dependencies or unrelated edits?\n2. Failure paths: What happens when input is empty, storage is blocked, or an external API returns `429` or `503`?\n3. Secrets & safety: Are API keys strictly server-side? Is `.env.local` ignored by Git?\n4. One real check: Run the actual test, build, or browser flow yourself—never accept \"looks good\" without evidence.\n\nIn DevAtlas, testing the generated PR practice form in a real browser caught a state bug where clicking Revise draft overwrote Attempt 1 and hid Attempt comparison.\n\nTypical mistake\n\nMerging a large AI-generated pull request straight into `main` without reading the diff or testing the failure path.\n\nExercise\n\nTry the AI-Generated Change Review scenario in the Engineering Simulator and identify the missing test before approving the PR.\n\nFurther reading and next step\n\nSee GitHub Docs on reviewing proposed changes.\n\nNext lesson: Trace a read-only MCP tool call.",
+      "body": "Coding agents speed up scaffolding, refactoring, and debugging—but you are the engineer responsible for every line that reaches users.\n\nWhy it matters\n\nAI-generated code often looks clean on the surface while missing subtle edge cases: default URL ports (`:443`), overwritten React state after reset, truncated reasoning tokens, or overly broad permissions.\n\nExample\n\nWhen reviewing an agent's diff, check four things:\n\n1. Scope: Did it change only what you asked, without sneaking in extra dependencies or unrelated edits?\n2. Failure paths: What happens when input is empty, storage is blocked, or an external API returns `429` or `503`?\n3. Secrets & safety: Are API keys strictly server-side? Is `.env.local` ignored by Git?\n4. One real check: Run the actual test, build, or browser flow yourself—never accept \"looks good\" without evidence.\n\nIn DevAtlas, testing the generated PR practice form in a real browser caught a state bug where clicking Revise draft overwrote Attempt 1 and hid Attempt comparison.\n\nTypical mistake\n\nMerging a large AI-generated pull request straight into `main` without reading the diff or testing the failure path.\n\nExercise\n\nTry the AI-Generated Change Review scenario in the Engineering Simulator and identify the missing test before approving the PR.\n\nFurther reading and next step\n\nSee GitHub Docs on reviewing proposed changes.\n\nNext lesson: Trace a read-only MCP tool call."
+    },
+    {
+      "id": "ai/mcp",
+      "title": "Trace a read-only MCP tool call",
+      "description": "Follow one request from a mentor model to a validated read-only MCP tool and back with safe limits.",
+      "href": "/ai/mcp/",
+      "headings": [
+        "Why it matters",
+        "Example: One DevAtlas mentor request",
+        "Typical mistake",
+        "Exercise",
+        "Further reading and next step"
+      ],
+      "commands": [],
+      "aliases": [
+        "mcp",
+        "model context protocol",
+        "tool call",
+        "read-only",
+        "ಟೂಲ್",
+        "टूल"
+      ],
+      "summary": "The Model Context Protocol (MCP) lets an AI application discover and call structured tools through one consistent contract—instead of hardcoding brittle prompts for every data source.\n\nWhy it matters\n\nUnrestricted agent tools are risky. A clean, read-only MCP boundary lets the model ask for grounded evidence (like an approved lesson or public repository metadata) while the server enforces strict input validation, allowlists, and budgets.\n\nExample: One DevAtlas mentor request\n\nTrace what happens when you ask a question in `/mentor/`:\n\n1. Browser sends POST /api/chat { message, language, lessonId, mode }\n2. Server validates body with Zod and opens an in-process MCP session\n3. MCP client calls getlesson({ id: lessonId }) on the read-only MCP server\n4. Server injects bounded plain-text lesson evidence into the prompt\n5. Sarvam 105B responds (or requests at most 1 allowlisted extra tool call)\n6. Server verifies toolcallid, closes MCP client + handler in finally,\n   and returns { answer, followUp, sources, toolsUsed }\n\nOur three allowlisted tools are strictly read-only:\n- `getlesson` — approved plain-text lesson summary and local link\n- `searchdocs` — ranked search returning up to 3 short excerpts\n- `getrepositoryinfo` — public GitHub metadata for the learner-selected target only\n\nTypical mistake\n\nGranting a model write access, arbitrary shell execution, or unrestricted web fetching when a small read-only allowlist completely solves",
+      "body": "The Model Context Protocol (MCP) lets an AI application discover and call structured tools through one consistent contract—instead of hardcoding brittle prompts for every data source.\n\nWhy it matters\n\nUnrestricted agent tools are risky. A clean, read-only MCP boundary lets the model ask for grounded evidence (like an approved lesson or public repository metadata) while the server enforces strict input validation, allowlists, and budgets.\n\nExample: One DevAtlas mentor request\n\nTrace what happens when you ask a question in `/mentor/`:\n\n1. Browser sends POST /api/chat { message, language, lessonId, mode }\n2. Server validates body with Zod and opens an in-process MCP session\n3. MCP client calls getlesson({ id: lessonId }) on the read-only MCP server\n4. Server injects bounded plain-text lesson evidence into the prompt\n5. Sarvam 105B responds (or requests at most 1 allowlisted extra tool call)\n6. Server verifies toolcallid, closes MCP client + handler in finally,\n   and returns { answer, followUp, sources, toolsUsed }\n\nOur three allowlisted tools are strictly read-only:\n- `getlesson` — approved plain-text lesson summary and local link\n- `searchdocs` — ranked search returning up to 3 short excerpts\n- `getrepositoryinfo` — public GitHub metadata for the learner-selected target only\n\nTypical mistake\n\nGranting a model write access, arbitrary shell execution, or unrestricted web fetching when a small read-only allowlist completely solves the task.\n\nExercise\n\nTrace what our server should do if a model requests an unknown tool name (`runshell`) or a different GitHub repo than the learner selected. Check `tests/unit/mcp-mentor.test.ts` to see the exact test!\n\nFurther reading and next step\n\nSee the Model Context Protocol TypeScript SDK documentation.\n\nPut everything together in the Engineering Simulator or Practice: First PR."
+    },
+    {
+      "id": "developer-tools/editors",
+      "title": "Debug code with breakpoints in your editor",
+      "description": "Pause execution and inspect real variable values instead of guessing with scattered print statements.",
+      "href": "/developer-tools/editors/",
+      "headings": [
+        "Why it matters",
+        "Example",
+        "Typical mistake",
+        "Exercise",
+        "Further reading and next step"
+      ],
+      "commands": [],
+      "aliases": [
+        "breakpoint",
+        "debugger",
+        "vs code",
+        "ide",
+        "ಬ್ರೇಕ್‌ಪಾಯಿಂಟ್",
+        "ब्रेकपॉइंट"
+      ],
+      "summary": "Adding twenty `console.log` or `print` lines can work for tiny scripts, but real bugs are much easier to spot when you pause the program and inspect the exact state live.\n\nWhy it matters\n\nA breakpoint lets you step through code line by line, check which branch ran, and catch `undefined`, wrong types, or stale state immediately.\n\nExample\n\nIn VS Code or most IDEs:\n\n1. Click in the gutter next to a line number to place a red breakpoint dot.\n2. Start the script or test under the debugger (`Run and Debug`).\n3. When execution pauses, inspect Variables (for example, `firstAttempt` vs `currentAttempt`) and Call Stack.\n4. Use Step Over to watch how the next line updates state.\n\nThis catches state bugs—like clearing a variable before checking it—in seconds.\n\nTypical mistake\n\nLeaving temporary `console.log` lines containing sensitive values or tokens inside committed code. Remove debug statements or inspect variables safely in the debugger.\n\nExercise\n\nPick a small function that transforms user input (for example, trimming whitespace or computing a score). Place a breakpoint on the return line and list the two variable values you would inspect before trusting the output.\n\nFurther reading and next step\n\nSee VS Code debugging documentation.\n\nNext lesson: Package managers and lockfiles.",
+      "body": "Adding twenty `console.log` or `print` lines can work for tiny scripts, but real bugs are much easier to spot when you pause the program and inspect the exact state live.\n\nWhy it matters\n\nA breakpoint lets you step through code line by line, check which branch ran, and catch `undefined`, wrong types, or stale state immediately.\n\nExample\n\nIn VS Code or most IDEs:\n\n1. Click in the gutter next to a line number to place a red breakpoint dot.\n2. Start the script or test under the debugger (`Run and Debug`).\n3. When execution pauses, inspect Variables (for example, `firstAttempt` vs `currentAttempt`) and Call Stack.\n4. Use Step Over to watch how the next line updates state.\n\nThis catches state bugs—like clearing a variable before checking it—in seconds.\n\nTypical mistake\n\nLeaving temporary `console.log` lines containing sensitive values or tokens inside committed code. Remove debug statements or inspect variables safely in the debugger.\n\nExercise\n\nPick a small function that transforms user input (for example, trimming whitespace or computing a score). Place a breakpoint on the return line and list the two variable values you would inspect before trusting the output.\n\nFurther reading and next step\n\nSee VS Code debugging documentation.\n\nNext lesson: Package managers and lockfiles."
+    },
+    {
+      "id": "developer-tools/linux",
+      "title": "Handle Linux paths and permissions safely",
+      "description": "Fix \"not found\" and \"permission denied\" errors without blindly running sudo.",
+      "href": "/developer-tools/linux/",
+      "headings": [
+        "Why it matters",
+        "Example",
+        "Typical mistake",
+        "Exercise",
+        "Further reading and next step"
+      ],
+      "commands": [
+        "ls -la"
+      ],
+      "aliases": [
+        "linux",
+        "permission",
+        "path",
+        "sudo",
+        "chmod",
+        "ಲಿನಕ್ಸ್",
+        "लिनक्स"
+      ],
+      "summary": "Linux separates where commands live, who owns files, and which files are allowed to run. Understanding those basics solves most beginner setup errors cleanly and safely.\n\nWhy it matters\n\nRunning random commands with `sudo` can lock your own project folder under `root`, install global packages into the wrong place, or break system libraries.\n\nExample\n\nBefore escalating privileges when a command fails, inspect the path and ownership:\n\ncommand -v node\nls -la\n\n- `command -v node` confirms whether the tool is on your `PATH`.\n- `ls -la` shows file permissions (`r`, `w`, `x`) and owner names.\n- If a global npm install hits `EACCES` on `/usr/local/lib/node_modules`, use a user-owned prefix instead of `sudo`:\n\nnpm i -g --prefix ~/.local \n\nTypical mistake\n\nUsing `sudo npm install` or `chmod 777` to make an error disappear. That creates root-owned files or overly broad write permissions that cause harder failures later.\n\nExercise\n\nYou run `./script.sh` and see `Permission denied`. Name the read-only command that checks whether the file has execute (`x`) permission and who owns it.\n\nFurther reading and next step\n\nSee the GNU Coreutils manual for file permissions.\n\nNext lesson: Set breakpoints in your editor.",
+      "body": "Linux separates where commands live, who owns files, and which files are allowed to run. Understanding those basics solves most beginner setup errors cleanly and safely.\n\nWhy it matters\n\nRunning random commands with `sudo` can lock your own project folder under `root`, install global packages into the wrong place, or break system libraries.\n\nExample\n\nBefore escalating privileges when a command fails, inspect the path and ownership:\n\ncommand -v node\nls -la\n\n- `command -v node` confirms whether the tool is on your `PATH`.\n- `ls -la` shows file permissions (`r`, `w`, `x`) and owner names.\n- If a global npm install hits `EACCES` on `/usr/local/lib/node_modules`, use a user-owned prefix instead of `sudo`:\n\nnpm i -g --prefix ~/.local \n\nTypical mistake\n\nUsing `sudo npm install` or `chmod 777` to make an error disappear. That creates root-owned files or overly broad write permissions that cause harder failures later.\n\nExercise\n\nYou run `./script.sh` and see `Permission denied`. Name the read-only command that checks whether the file has execute (`x`) permission and who owns it.\n\nFurther reading and next step\n\nSee the GNU Coreutils manual for file permissions.\n\nNext lesson: Set breakpoints in your editor."
+    },
+    {
+      "id": "developer-tools/packages",
+      "title": "Debug code with breakpoints in your editor",
+      "description": "Pause execution and inspect real variable values instead of guessing with scattered print statements.",
+      "href": "/developer-tools/packages/",
+      "headings": [
+        "Why it matters",
+        "Example",
+        "Typical mistake",
+        "Exercise",
+        "Further reading and next step"
+      ],
+      "commands": [],
+      "aliases": [
+        "lockfile",
+        "npm ci",
+        "package.json",
+        "lock",
+        "ಪ್ಯಾಕೇಜ್",
+        "पैकेज"
+      ],
+      "summary": "Adding twenty `console.log` or `print` lines can work for tiny scripts, but real bugs are much easier to spot when you pause the program and inspect the exact state live.\n\nWhy it matters\n\nA breakpoint lets you step through code line by line, check which branch ran, and catch `undefined`, wrong types, or stale state immediately.\n\nExample\n\nIn VS Code or most IDEs:\n\n1. Click in the gutter next to a line number to place a red breakpoint dot.\n2. Start the script or test under the debugger (`Run and Debug`).\n3. When execution pauses, inspect Variables (for example, `firstAttempt` vs `currentAttempt`) and Call Stack.\n4. Use Step Over to watch how the next line updates state.\n\nThis catches state bugs—like clearing a variable before checking it—in seconds.\n\nTypical mistake\n\nLeaving temporary `console.log` lines containing sensitive values or tokens inside committed code. Remove debug statements or inspect variables safely in the debugger.\n\nExercise\n\nPick a small function that transforms user input (for example, trimming whitespace or computing a score). Place a breakpoint on the return line and list the two variable values you would inspect before trusting the output.\n\nFurther reading and next step\n\nSee VS Code debugging documentation.\n\nNext lesson: Package managers and lockfiles.",
+      "body": "Adding twenty `console.log` or `print` lines can work for tiny scripts, but real bugs are much easier to spot when you pause the program and inspect the exact state live.\n\nWhy it matters\n\nA breakpoint lets you step through code line by line, check which branch ran, and catch `undefined`, wrong types, or stale state immediately.\n\nExample\n\nIn VS Code or most IDEs:\n\n1. Click in the gutter next to a line number to place a red breakpoint dot.\n2. Start the script or test under the debugger (`Run and Debug`).\n3. When execution pauses, inspect Variables (for example, `firstAttempt` vs `currentAttempt`) and Call Stack.\n4. Use Step Over to watch how the next line updates state.\n\nThis catches state bugs—like clearing a variable before checking it—in seconds.\n\nTypical mistake\n\nLeaving temporary `console.log` lines containing sensitive values or tokens inside committed code. Remove debug statements or inspect variables safely in the debugger.\n\nExercise\n\nPick a small function that transforms user input (for example, trimming whitespace or computing a score). Place a breakpoint on the return line and list the two variable values you would inspect before trusting the output.\n\nFurther reading and next step\n\nSee VS Code debugging documentation.\n\nNext lesson: Package managers and lockfiles."
+    },
+    {
       "id": "developer-tools/terminal",
       "title": "Locate a README and check your working directory",
       "description": "Use pwd, ls, and cd to confirm which folder you are editing before running project commands.",
@@ -36,6 +159,102 @@
       ],
       "summary": "Most beginner terminal errors happen because a command runs inside the wrong folder. Before inspecting files or creating a pull request, confirm your current working directory.\n\nWhy it matters\n\nRelative paths like `README.md` or `examples/hello.py` only resolve from the folder your shell is currently inside. Checking where you are takes two seconds and prevents confusing \"No such file or directory\" errors.\n\nExample\n\nRun three read-only commands in your terminal:\n\npwd\nls\ncd examples\nls\n\n- `pwd` prints the full path of your current working directory (for example `/home/user/greeting`).\n- `ls` lists the files and folders right there (`README.md`, `CONTRIBUTING.md`, `examples`).\n- `cd examples` moves into the `examples` folder so the next `ls` shows `hello.py`.\n\nTo return to the project root, run:\n\ncd ..\n\nTypical mistake\n\nTyping `examples/hello.py` when you are already inside the `examples` folder. That makes the shell look for `examples/examples/hello.py`, which does not exist. Always check `pwd` if a path fails.\n\nExercise\n\nSuppose `pwd` outputs `/home/student/projects/greeting/examples` and you need to read `README.md` at the project root. Write down:\n\n1. Which command returns you to the project root?\n2. Which file path confirms you see both `README.md` and `CONTRIBUTING.md`?\n\nFurther reading and next step\n\nSee the GNU Coreutils manual for pwd and ls.\n\nNext lesson: Identify your change branch and base branch.",
       "body": "Most beginner terminal errors happen because a command runs inside the wrong folder. Before inspecting files or creating a pull request, confirm your current working directory.\n\nWhy it matters\n\nRelative paths like `README.md` or `examples/hello.py` only resolve from the folder your shell is currently inside. Checking where you are takes two seconds and prevents confusing \"No such file or directory\" errors.\n\nExample\n\nRun three read-only commands in your terminal:\n\npwd\nls\ncd examples\nls\n\n- `pwd` prints the full path of your current working directory (for example `/home/user/greeting`).\n- `ls` lists the files and folders right there (`README.md`, `CONTRIBUTING.md`, `examples`).\n- `cd examples` moves into the `examples` folder so the next `ls` shows `hello.py`.\n\nTo return to the project root, run:\n\ncd ..\n\nTypical mistake\n\nTyping `examples/hello.py` when you are already inside the `examples` folder. That makes the shell look for `examples/examples/hello.py`, which does not exist. Always check `pwd` if a path fails.\n\nExercise\n\nSuppose `pwd` outputs `/home/student/projects/greeting/examples` and you need to read `README.md` at the project root. Write down:\n\n1. Which command returns you to the project root?\n2. Which file path confirms you see both `README.md` and `CONTRIBUTING.md`?\n\nFurther reading and next step\n\nSee the GNU Coreutils manual for pwd and ls.\n\nNext lesson: Identify your change branch and base branch."
+    },
+    {
+      "id": "engineering/ci-cd",
+      "title": "Diagnose a failing CI/CD pipeline",
+      "description": "Read the first failing step and logs carefully instead of blindly re-running workflows.",
+      "href": "/engineering/ci-cd/",
+      "headings": [
+        "Why it matters",
+        "Example",
+        "Typical mistake",
+        "Exercise",
+        "Further reading and next step"
+      ],
+      "commands": [],
+      "aliases": [
+        "ci/cd",
+        "github actions",
+        "pipeline",
+        "failed build",
+        "ಪೈಪ್‌ಲೈನ್",
+        "पाइपलाइन"
+      ],
+      "summary": "CI/CD pipelines run your checks (`npm ci`, type check, unit tests, build) automatically on every push so broken changes do not reach production.\n\nWhy it matters\n\nWhen a pipeline turns red, clicking \"Re-run failed jobs\" without reading the log wastes time and hides real regressions. The first failing step almost always points straight to the cause.\n\nExample\n\nRead this sample pipeline trace:\n\n✓ Checkout repository\n✓ Setup Node 22\n✗ Install dependencies (npm ci)\n  Error: npm ci can only install packages when your package.json\n  and package-lock.json are in sync.\n- Run type check (skipped)\n- Run tests (skipped)\n\n- First failing step: `Install dependencies (npm ci)`.\n- What happened: Someone edited `package.json` without updating and committing `package-lock.json`.\n- Safe fix: Run `npm install` locally to sync the lockfile, run `npm run check && npm test`, and commit both files together.\n\nTypical mistake\n\nIgnoring the first error at the top of the log and staring at the final exit summary (`Process completed with exit code 1`), or deleting the lockfile in frustration.\n\nExercise\n\nTry the Failed CI/CD Build scenario in the Engineering Simulator and write down why blindly rerunning a failing job hides diagnostic evidence.\n\nFurther reading and next step\n\nSee GitHub Docs on viewing workflow run logs.\n\nNext lesson: Decide when to roll back a broken deployment.",
+      "body": "CI/CD pipelines run your checks (`npm ci`, type check, unit tests, build) automatically on every push so broken changes do not reach production.\n\nWhy it matters\n\nWhen a pipeline turns red, clicking \"Re-run failed jobs\" without reading the log wastes time and hides real regressions. The first failing step almost always points straight to the cause.\n\nExample\n\nRead this sample pipeline trace:\n\n✓ Checkout repository\n✓ Setup Node 22\n✗ Install dependencies (npm ci)\n  Error: npm ci can only install packages when your package.json\n  and package-lock.json are in sync.\n- Run type check (skipped)\n- Run tests (skipped)\n\n- First failing step: `Install dependencies (npm ci)`.\n- What happened: Someone edited `package.json` without updating and committing `package-lock.json`.\n- Safe fix: Run `npm install` locally to sync the lockfile, run `npm run check && npm test`, and commit both files together.\n\nTypical mistake\n\nIgnoring the first error at the top of the log and staring at the final exit summary (`Process completed with exit code 1`), or deleting the lockfile in frustration.\n\nExercise\n\nTry the Failed CI/CD Build scenario in the Engineering Simulator and write down why blindly rerunning a failing job hides diagnostic evidence.\n\nFurther reading and next step\n\nSee GitHub Docs on viewing workflow run logs.\n\nNext lesson: Decide when to roll back a broken deployment."
+    },
+    {
+      "id": "engineering/deployment",
+      "title": "Decide when to roll back a broken deployment",
+      "description": "Restore a known-good production revision first, then debug calmly away from live users.",
+      "href": "/engineering/deployment/",
+      "headings": [
+        "Why it matters",
+        "Example",
+        "Typical mistake",
+        "Exercise",
+        "Further reading and next step"
+      ],
+      "commands": [],
+      "aliases": [
+        "deployment",
+        "rollback",
+        "500",
+        "production",
+        "ಡಿಪ್ಲಾಯ್‌ಮೆಂಟ್",
+        "डिप्लॉयमेंट"
+      ],
+      "summary": "Every team ships a bad deployment eventually. The difference between a 2-minute blip and a 2-hour outage is knowing when to roll back instead of patching live in panic.\n\nWhy it matters\n\nWhen users hit `500` errors on production or an API key leaks or fails, keeping the broken revision live hurts every visitor while you guess at fixes.\n\nExample\n\nFollow this calm incident sequence:\n\n1. Check blast radius: Are core pages down, APIs returning `500`, or billing limits unprotected?\n2. Mitigate first: Promote the previous known-good deployment (rollback) or disable the failing feature flag (e.g., `AIENABLED=false`).\n3. Inspect logs safely: Check sanitized status codes, deployment revision diff, and missing environment variables—never paste secrets into issues or chats.\n4. Verify after rollback:** Open the live site in a signed-out browser window and confirm the core flow works again.\n\nTypical mistake\n\nTrying to \"hot-fix forward\" on a broken live site with rushed edits and skipped tests—stacking a second bug on top of the first.\n\nExercise\n\nImagine you deployed a new version and `/api/chat` suddenly returns `503` for everyone while static lessons still load. State your first read-only check before changing any code.\n\nFurther reading and next step\n\nSee Vercel docs on rolling back deployments.\n\nNext lesson: Review AI-generated code carefully.",
+      "body": "Every team ships a bad deployment eventually. The difference between a 2-minute blip and a 2-hour outage is knowing when to roll back instead of patching live in panic.\n\nWhy it matters\n\nWhen users hit `500` errors on production or an API key leaks or fails, keeping the broken revision live hurts every visitor while you guess at fixes.\n\nExample\n\nFollow this calm incident sequence:\n\n1. Check blast radius: Are core pages down, APIs returning `500`, or billing limits unprotected?\n2. Mitigate first: Promote the previous known-good deployment (rollback) or disable the failing feature flag (e.g., `AIENABLED=false`).\n3. Inspect logs safely: Check sanitized status codes, deployment revision diff, and missing environment variables—never paste secrets into issues or chats.\n4. Verify after rollback:** Open the live site in a signed-out browser window and confirm the core flow works again.\n\nTypical mistake\n\nTrying to \"hot-fix forward\" on a broken live site with rushed edits and skipped tests—stacking a second bug on top of the first.\n\nExercise\n\nImagine you deployed a new version and `/api/chat` suddenly returns `503` for everyone while static lessons still load. State your first read-only check before changing any code.\n\nFurther reading and next step\n\nSee Vercel docs on rolling back deployments.\n\nNext lesson: Review AI-generated code carefully."
+    },
+    {
+      "id": "engineering/testing",
+      "title": "Write focused regression tests",
+      "description": "Lock in documented behavior and turn every real bug into a repeatable automated test.",
+      "href": "/engineering/testing/",
+      "headings": [
+        "Why it matters",
+        "Example",
+        "Typical mistake",
+        "Exercise",
+        "Further reading and next step"
+      ],
+      "commands": [],
+      "aliases": [
+        "unit test",
+        "regression",
+        "vitest",
+        "ಟೆಸ್ಟ್",
+        "टेस्टिंग"
+      ],
+      "summary": "Testing is not about hitting 100% coverage numbers. It is about proving the most important rules still hold after you refactor or ship under deadline pressure.\n\nWhy it matters\n\nWhen a real bug slips through—like an explicit `:443` URL port bypassing validation or a truncated model reply showing raw JSON—a small regression test guarantees it never comes back silently.\n\nExample\n\nFollow the simple Arrange → Act → Assert pattern:\n\n// Test exact documented rule: reject explicit :443 port in GitHub URLs\nexpect(normalizeGitHubRepo('https://github.com:443/octocat/Hello-World')).toBeNull();\n\nNotice how fast and offline this test is:\n- No network call needed.\n- Fails loudly the moment someone accidentally loosens the validator.\n- Documents why the rule exists for future contributors.\n\nTypical mistake\n\nOnly testing the happy path (`\"octocat/Hello-World\"` returns valid) and never checking invalid input, empty fields, blocked storage, or error status codes (`400`, `403`, `429`, `503`).\n\nExercise\n\nPick one bug you fixed recently (or a check from the First PR exercise). Write down the input, the expected output, and why checking only the happy path would miss it.\n\nFurther reading and next step\n\nSee Vitest getting started documentation.\n\nNext lesson: Diagnose a failing CI/CD pipeline.",
+      "body": "Testing is not about hitting 100% coverage numbers. It is about proving the most important rules still hold after you refactor or ship under deadline pressure.\n\nWhy it matters\n\nWhen a real bug slips through—like an explicit `:443` URL port bypassing validation or a truncated model reply showing raw JSON—a small regression test guarantees it never comes back silently.\n\nExample\n\nFollow the simple Arrange → Act → Assert pattern:\n\n// Test exact documented rule: reject explicit :443 port in GitHub URLs\nexpect(normalizeGitHubRepo('https://github.com:443/octocat/Hello-World')).toBeNull();\n\nNotice how fast and offline this test is:\n- No network call needed.\n- Fails loudly the moment someone accidentally loosens the validator.\n- Documents why the rule exists for future contributors.\n\nTypical mistake\n\nOnly testing the happy path (`\"octocat/Hello-World\"` returns valid) and never checking invalid input, empty fields, blocked storage, or error status codes (`400`, `403`, `429`, `503`).\n\nExercise\n\nPick one bug you fixed recently (or a check from the First PR exercise). Write down the input, the expected output, and why checking only the happy path would miss it.\n\nFurther reading and next step\n\nSee Vitest getting started documentation.\n\nNext lesson: Diagnose a failing CI/CD pipeline."
+    },
+    {
+      "id": "git-github/basics",
+      "title": "Understand package managers and lockfiles",
+      "description": "Use lockfiles and clean install commands so teammates and CI get the exact same dependencies.",
+      "href": "/git-github/basics/",
+      "headings": [
+        "Why it matters",
+        "Example",
+        "Typical mistake",
+        "Exercise",
+        "Further reading and next step"
+      ],
+      "commands": [],
+      "aliases": [
+        "working tree",
+        "index",
+        "staging",
+        "commit",
+        "git status",
+        "ಕಮಿಟ್",
+        "कमिट"
+      ],
+      "summary": "A `package.json` or `pyproject.toml` lists the versions your app allows. A lockfile (`package-lock.json`, `pnpm-lock.yaml`, `uv.lock`) records the exact versions that actually worked.\n\nWhy it matters\n\nWithout a lockfile, two developers installing the same project a week apart can silently download different minor versions—causing \"it works on my machine\" failures in CI or production.\n\nExample\n\nCompare the two install commands in npm projects:\n\nnpm install   # Updates dependencies and may rewrite package-lock.json\nnpm ci        # Installs exact versions from package-lock.json (clean, reproducible)\n\n- Use `npm install ` when deliberately adding or upgrading a package.\n- Use `npm ci` in CI pipelines, fresh checkouts, and deployment checks.\n- Always commit the lockfile together with manifest changes.\n\nTypical mistake\n\nDeleting `package-lock.json` to silence an error instead of reading which package conflicted. Deleting the lockfile throws away reproducible builds for the whole team.\n\nExercise\n\nYour CI workflow failed with `npm ci can only install packages when your package.json and package-lock.json are in sync`. Explain which command fixes it locally and which two files belong in the commit.\n\nFurther reading and next step\n\nSee npm docs on npm ci.\n\nNext lesson: Git working tree, index, and commits.",
+      "body": "A `package.json` or `pyproject.toml` lists the versions your app allows. A lockfile (`package-lock.json`, `pnpm-lock.yaml`, `uv.lock`) records the exact versions that actually worked.\n\nWhy it matters\n\nWithout a lockfile, two developers installing the same project a week apart can silently download different minor versions—causing \"it works on my machine\" failures in CI or production.\n\nExample\n\nCompare the two install commands in npm projects:\n\nnpm install   # Updates dependencies and may rewrite package-lock.json\nnpm ci        # Installs exact versions from package-lock.json (clean, reproducible)\n\n- Use `npm install ` when deliberately adding or upgrading a package.\n- Use `npm ci` in CI pipelines, fresh checkouts, and deployment checks.\n- Always commit the lockfile together with manifest changes.\n\nTypical mistake\n\nDeleting `package-lock.json` to silence an error instead of reading which package conflicted. Deleting the lockfile throws away reproducible builds for the whole team.\n\nExercise\n\nYour CI workflow failed with `npm ci can only install packages when your package.json and package-lock.json are in sync`. Explain which command fixes it locally and which two files belong in the commit.\n\nFurther reading and next step\n\nSee npm docs on npm ci.\n\nNext lesson: Git working tree, index, and commits."
     },
     {
       "id": "git-github/branches",
@@ -136,6 +355,31 @@
       "body": "Code review is a conversation, not a grade. When a maintainer asks \"How did you verify this?\", they want accurate evidence they can trust—not perfection.\n\nWhy it matters\n\nResponding with clear, truthful evidence keeps the review moving and helps both you and the maintainer catch mistakes before merging.\n\nExample\n\nSuppose you submitted a fix to `README.md` changing `examples/start.py` to `examples/hello.py`. A reviewer replies:\n\n> Thanks for the PR! Did you run the test suite or check this manually?\n\nCompare three possible replies:\n\n- Weak (dishonest): \"Yes, all tests pass.\" (Risky if no tests ran.)\n- Weak (silent): Ignore the question and push another commit. (Leaves the reviewer guessing.)\n- Strong (honest and specific): \"This is a docs-only change, so I did not run automated tests. I compared the updated path in `README.md` with the repository file tree and confirmed `examples/hello.py` exists.\"\n\nUpdate your pull request description with that same verification line so future readers see it without scrolling through comments.\n\nTypical mistake\n\nTaking a question about tests personally, or claiming CI passed because the button looked green without reading which checks actually ran. For docs-only changes, state the exact manual check you performed.\n\nExercise\n\nDraft a two-sentence reply for this reviewer comment:\n\n> Could you confirm whether `examples/start.py` is still linked anywhere else?\n\nOnly claim what you actually checked. If you have not searched the rest of the repository yet, say so clearly and explain your next step.\n\nFurther reading and next step\n\nSee GitHub Docs on reviewing proposed changes.\n\nReady to practice? Open the First PR exercise and compare your attempts."
     },
     {
+      "id": "mindset/debugging",
+      "title": "Reproduce a bug with the smallest example",
+      "description": "Trim away unrelated files and steps until one tiny example reliably triggers the error.",
+      "href": "/mindset/debugging/",
+      "headings": [
+        "Why it matters",
+        "Example",
+        "Typical mistake",
+        "Exercise",
+        "Further reading and next step"
+      ],
+      "commands": [
+        "examples/"
+      ],
+      "aliases": [
+        "debugging",
+        "minimal reproduction",
+        "error",
+        "ಡಿಬಗ್",
+        "डिबगिंग"
+      ],
+      "summary": "When something breaks in a large project, reading every file wastes time. Good debugging starts by shrinking the problem to the smallest example that still fails.\n\nWhy it matters\n\nA 10-line reproduction isolates the real cause, makes tests fast to write, and helps teammates or maintainers confirm your fix in seconds.\n\nExample\n\nSuppose a beginner's Python script fails while reading a CSV file, calling an API, and formatting a greeting. Instead of pasting 150 lines:\n\n1. Check which step failed first (`FileNotFoundError: examples/start.py`).\n2. Remove the API call and formatting temporarily.\n3. Keep only the exact line that references the missing path.\n\nNow the failure is obvious: the filename itself does not exist in `examples/`.\n\nTypical mistake\n\nChanging three unrelated things at once (\"upgraded packages, renamed folders, edited config\") before confirming the bug still happens. If it disappears, you will not know what actually fixed it.\n\nExercise\n\nA web page fails to load user progress only when storage is blocked. List two things you can ignore while reproducing it, and the one browser condition you must keep.\n\nFurther reading and next step\n\nSee GitHub Docs on writing clear issues.\n\nNext lesson: Read technical documentation efficiently.",
+      "body": "When something breaks in a large project, reading every file wastes time. Good debugging starts by shrinking the problem to the smallest example that still fails.\n\nWhy it matters\n\nA 10-line reproduction isolates the real cause, makes tests fast to write, and helps teammates or maintainers confirm your fix in seconds.\n\nExample\n\nSuppose a beginner's Python script fails while reading a CSV file, calling an API, and formatting a greeting. Instead of pasting 150 lines:\n\n1. Check which step failed first (`FileNotFoundError: examples/start.py`).\n2. Remove the API call and formatting temporarily.\n3. Keep only the exact line that references the missing path.\n\nNow the failure is obvious: the filename itself does not exist in `examples/`.\n\nTypical mistake\n\nChanging three unrelated things at once (\"upgraded packages, renamed folders, edited config\") before confirming the bug still happens. If it disappears, you will not know what actually fixed it.\n\nExercise\n\nA web page fails to load user progress only when storage is blocked. List two things you can ignore while reproducing it, and the one browser condition you must keep.\n\nFurther reading and next step\n\nSee GitHub Docs on writing clear issues.\n\nNext lesson: Read technical documentation efficiently."
+    },
+    {
       "id": "mindset/problem-solving",
       "title": "Turn a vague bug report into clear steps",
       "description": "Separate expected behavior, observed behavior, and a short reproduction before writing code.",
@@ -164,6 +408,29 @@
       ],
       "summary": "Before you touch code or open a pull request, make sure you can describe the problem in plain words. Maintainers can only review a fix when they agree on what was broken.\n\nWhy it matters\n\nA message like \"The getting-started page is broken\" forces a maintainer to guess. A focused report states three things: what should happen, what actually happened, and the exact steps that show the difference.\n\nExample\n\nRead a vague note from a beginner:\n\n> The greeting example does not work.\n\nNow rewrite it using the three parts:\n\n- Expected behavior: Following `README.md` opens a working greeting script.\n- Observed behavior: `README.md` points to `examples/start.py`, which does not exist in the repository.\n- Reproduction: Check the root file list and compare it with line 1 of `README.md`. The directory only contains `examples/hello.py`.\n\nYou did not need to run Python or guess about hidden files to prove this mismatch.\n\nTypical mistake\n\nJumping straight to a rewrite (\"let me reorganize all examples\") when the issue only asks to fix one broken path. Large unrequested changes slow down review and hide the real fix.\n\nExercise\n\nRewrite this vague report into expected behavior, observed behavior, and one reproduction step:\n\n> Search stops working sometimes.\n\nCheck that a teammate reading your note could reproduce the issue without asking you a follow-up question.\n\nFurther reading and next step\n\nSee GitHub Docs on writing clear issues.\n\nNext less",
       "body": "Before you touch code or open a pull request, make sure you can describe the problem in plain words. Maintainers can only review a fix when they agree on what was broken.\n\nWhy it matters\n\nA message like \"The getting-started page is broken\" forces a maintainer to guess. A focused report states three things: what should happen, what actually happened, and the exact steps that show the difference.\n\nExample\n\nRead a vague note from a beginner:\n\n> The greeting example does not work.\n\nNow rewrite it using the three parts:\n\n- Expected behavior: Following `README.md` opens a working greeting script.\n- Observed behavior: `README.md` points to `examples/start.py`, which does not exist in the repository.\n- Reproduction: Check the root file list and compare it with line 1 of `README.md`. The directory only contains `examples/hello.py`.\n\nYou did not need to run Python or guess about hidden files to prove this mismatch.\n\nTypical mistake\n\nJumping straight to a rewrite (\"let me reorganize all examples\") when the issue only asks to fix one broken path. Large unrequested changes slow down review and hide the real fix.\n\nExercise\n\nRewrite this vague report into expected behavior, observed behavior, and one reproduction step:\n\n> Search stops working sometimes.\n\nCheck that a teammate reading your note could reproduce the issue without asking you a follow-up question.\n\nFurther reading and next step\n\nSee GitHub Docs on writing clear issues.\n\nNext lesson: Locate a README in the terminal."
+    },
+    {
+      "id": "mindset/reading-docs",
+      "title": "Read technical documentation efficiently",
+      "description": "Find versions, prerequisites, and exact examples before guessing or copying snippets.",
+      "href": "/mindset/reading-docs/",
+      "headings": [
+        "Why it matters",
+        "Example",
+        "Typical mistake",
+        "Exercise",
+        "Further reading and next step"
+      ],
+      "commands": [],
+      "aliases": [
+        "documentation",
+        "version",
+        "prerequisites",
+        "ದಾಖಲೆ",
+        "डॉक्यूमेंटेशन"
+      ],
+      "summary": "Official documentation saves hours of trial and error—if you know what to look for first instead of reading every page from top to bottom.\n\nWhy it matters\n\nOutdated blog posts and copied chat snippets often mix versions. Checking the official docs for your exact tool version catches incompatible flags and missing prerequisites immediately.\n\nExample\n\nWhen opening a new framework or CLI doc page, scan these three items first:\n\n1. Version selector (does the doc match your installed version, e.g., Node `22.23.4`?).\n2. Prerequisites / engines (required runtime, OS notes, or install flags).\n3. Minimal quickstart example (the smallest working command or snippet).\n\nOn a command line, confirm your local version before running guides:\n\nnode --version\nnpm --version\n\nTypical mistake\n\nCopying a command from an older major version without reading the migration note or checking `engines` in `package.json`.\n\nExercise\n\nOpen the README or official docs of a tool you use. Write down its minimum runtime version and the exact command that prints its installed version.\n\nFurther reading and next step\n\nSee MDN Web Docs learning guides.\n\nNext lesson: Linux paths and permissions.",
+      "body": "Official documentation saves hours of trial and error—if you know what to look for first instead of reading every page from top to bottom.\n\nWhy it matters\n\nOutdated blog posts and copied chat snippets often mix versions. Checking the official docs for your exact tool version catches incompatible flags and missing prerequisites immediately.\n\nExample\n\nWhen opening a new framework or CLI doc page, scan these three items first:\n\n1. Version selector (does the doc match your installed version, e.g., Node `22.23.4`?).\n2. Prerequisites / engines (required runtime, OS notes, or install flags).\n3. Minimal quickstart example (the smallest working command or snippet).\n\nOn a command line, confirm your local version before running guides:\n\nnode --version\nnpm --version\n\nTypical mistake\n\nCopying a command from an older major version without reading the migration note or checking `engines` in `package.json`.\n\nExercise\n\nOpen the README or official docs of a tool you use. Write down its minimum runtime version and the exact command that prints its installed version.\n\nFurther reading and next step\n\nSee MDN Web Docs learning guides.\n\nNext lesson: Linux paths and permissions."
     },
     {
       "id": "open-source/contributing",
@@ -196,6 +463,83 @@
       ],
       "summary": "Every open-source repository sets its own rules for contributors. Before writing a fix, check the project's `CONTRIBUTING.md` (or the contributing section of `README.md`) and confirm what the issue actually asks for.\n\nWhy it matters\n\nMaintainers spend limited volunteer time reviewing pull requests. Following the repository's documented rules—branch naming, testing expectations, and issue scope—shows respect for that time and makes your contribution easier to accept.\n\nExample\n\nIn our sample greeting repository, the root contains:\n\n- `README.md`\n- `CONTRIBUTING.md`\n- `examples/hello.py`\n\n`CONTRIBUTING.md` states:\n\n> Explain the user impact and say what you checked. Keep each change focused.\n\nAnd Issue 17 states:\n\n> The getting-started example points to a missing file.\n\nTogether, those two sources define the scope: update the broken example path in `README.md`, explain why the broken path hurt beginners, and state how you checked the new path.\n\nTypical mistake\n\nAssuming a repository has no rules just because you cannot see `CONTRIBUTING.md` in the root folder. Contribution notes often live inside `README.md`, `.github/CONTRIBUTING.md`, or a `docs/` directory. State clearly if you only checked the root files.\n\nExercise\n\nInspect the sample repository in the Repo Explorer or check a public repository you know. Write down:\n\n1. Where the project keeps its contribution guidance (or note that none was found at root).\n2. One requirement ",
       "body": "Every open-source repository sets its own rules for contributors. Before writing a fix, check the project's `CONTRIBUTING.md` (or the contributing section of `README.md`) and confirm what the issue actually asks for.\n\nWhy it matters\n\nMaintainers spend limited volunteer time reviewing pull requests. Following the repository's documented rules—branch naming, testing expectations, and issue scope—shows respect for that time and makes your contribution easier to accept.\n\nExample\n\nIn our sample greeting repository, the root contains:\n\n- `README.md`\n- `CONTRIBUTING.md`\n- `examples/hello.py`\n\n`CONTRIBUTING.md` states:\n\n> Explain the user impact and say what you checked. Keep each change focused.\n\nAnd Issue 17 states:\n\n> The getting-started example points to a missing file.\n\nTogether, those two sources define the scope: update the broken example path in `README.md`, explain why the broken path hurt beginners, and state how you checked the new path.\n\nTypical mistake\n\nAssuming a repository has no rules just because you cannot see `CONTRIBUTING.md` in the root folder. Contribution notes often live inside `README.md`, `.github/CONTRIBUTING.md`, or a `docs/` directory. State clearly if you only checked the root files.\n\nExercise\n\nInspect the sample repository in the Repo Explorer or check a public repository you know. Write down:\n\n1. Where the project keeps its contribution guidance (or note that none was found at root).\n2. One requirement from that guide that affects how you write your pull request.\n\nFurther reading and next step\n\nSee GitHub Docs on setting guidelines for repository contributors.\n\nNext lesson: Write your first pull request."
+    },
+    {
+      "id": "open-source/discovery",
+      "title": "Evaluate an open-source repository before contributing",
+      "description": "Check maintenance signals, docs, and beginner-friendly issues instead of picking projects blindly.",
+      "href": "/open-source/discovery/",
+      "headings": [
+        "Why it matters",
+        "Example",
+        "Typical mistake",
+        "Exercise",
+        "Further reading and next step"
+      ],
+      "commands": [
+        "CONTRIBUTING.md"
+      ],
+      "aliases": [
+        "maintenance",
+        "repository",
+        "discover",
+        "ರೆಪೊಸಿಟರಿ",
+        "रिपॉज़िटरी"
+      ],
+      "summary": "Not every public repository welcomes outside pull requests right now. Checking a few concrete signals takes two minutes and saves you from writing a PR that never gets reviewed.\n\nWhy it matters\n\nActive repositories with clear guides review faster, explain expectations clearly, and teach you better engineering habits.\n\nExample\n\nInspect these four signals when opening a repository in the Repo Explorer:\n\n1. README clarity: Does it clearly explain what the project does?\n2. Contribution guide: Is there a `CONTRIBUTING.md`, `.github/CONTRIBUTING.md`, or contributing section?\n3. Recent activity: Are pull requests and issues still being answered?\n4. Scoped issues: Can you find a small, concrete issue (like a broken path or missing doc note) with clear acceptance criteria?\n\nTypical mistake\n\nOpening a giant refactor PR on a repo with no contribution guide and no recent commits, then assuming you did something wrong when nobody replies.\n\nExercise\n\nInspect one public repository in the Repo Explorer (or open the bundled Issue #17 sample). List two concrete signals you verified directly from the files—and one thing you could not confirm from root files alone.\n\nFurther reading and next step\n\nSee Open Source Guides: How to Contribute.\n\nNext lesson: Maintain a small open-source project.",
+      "body": "Not every public repository welcomes outside pull requests right now. Checking a few concrete signals takes two minutes and saves you from writing a PR that never gets reviewed.\n\nWhy it matters\n\nActive repositories with clear guides review faster, explain expectations clearly, and teach you better engineering habits.\n\nExample\n\nInspect these four signals when opening a repository in the Repo Explorer:\n\n1. README clarity: Does it clearly explain what the project does?\n2. Contribution guide: Is there a `CONTRIBUTING.md`, `.github/CONTRIBUTING.md`, or contributing section?\n3. Recent activity: Are pull requests and issues still being answered?\n4. Scoped issues: Can you find a small, concrete issue (like a broken path or missing doc note) with clear acceptance criteria?\n\nTypical mistake\n\nOpening a giant refactor PR on a repo with no contribution guide and no recent commits, then assuming you did something wrong when nobody replies.\n\nExercise\n\nInspect one public repository in the Repo Explorer (or open the bundled Issue #17 sample). List two concrete signals you verified directly from the files—and one thing you could not confirm from root files alone.\n\nFurther reading and next step\n\nSee Open Source Guides: How to Contribute.\n\nNext lesson: Maintain a small open-source project."
+    },
+    {
+      "id": "open-source/maintaining",
+      "title": "Maintain a small open-source project",
+      "description": "Draft a clear README, contribution guide, license, and release checklist for your first tool.",
+      "href": "/open-source/maintaining/",
+      "headings": [
+        "Why it matters",
+        "Example",
+        "Typical mistake",
+        "Exercise",
+        "Further reading and next step"
+      ],
+      "commands": [
+        "README.md",
+        "CONTRIBUTING.md"
+      ],
+      "aliases": [
+        "maintainer",
+        "license",
+        "contributing",
+        "release",
+        "ಮೇಂಟೇನರ್",
+        "मेंटेनर"
+      ],
+      "summary": "Contributing teaches you how projects work from the outside. Maintaining even a tiny CLI or learning app teaches you what reviewers and users actually need from the inside.\n\nWhy it matters\n\nClear project hygiene lowers the barrier for your very first contributor and prevents repetitive setup questions in issues.\n\nExample\n\nStart any small public project with four lightweight files:\n\n1. `README.md`: One-sentence purpose, prerequisites, exact install/run commands, and current limitations.\n2. `CONTRIBUTING.md`: Branch naming, test command (`npm test`), and PR scope expectation.\n3. `LICENSE`: Explicit reuse terms (never assume \"public on GitHub\" grants permission without a license).\n4. Release checklist: Verify clean install (`npm ci`), run automated checks, confirm zero secrets tracked, tag the tested revision.\n\nTypical mistake\n\nWaiting until a project is \"perfect\" before writing setup instructions or copying a giant 20-page policy nobody reads. One honest page beats ten copied templates.\n\nExercise\n\nPick one small script or project you built. Draft a three-line `CONTRIBUTING.md` stating: how to run tests, what counts as a focused PR, and how contributors should report a bug.\n\nFurther reading and next step\n\nSee Open Source Guides: Starting an Open Source Project.\n\nNext lesson: Choose a technology stack with trade-offs.",
+      "body": "Contributing teaches you how projects work from the outside. Maintaining even a tiny CLI or learning app teaches you what reviewers and users actually need from the inside.\n\nWhy it matters\n\nClear project hygiene lowers the barrier for your very first contributor and prevents repetitive setup questions in issues.\n\nExample\n\nStart any small public project with four lightweight files:\n\n1. `README.md`: One-sentence purpose, prerequisites, exact install/run commands, and current limitations.\n2. `CONTRIBUTING.md`: Branch naming, test command (`npm test`), and PR scope expectation.\n3. `LICENSE`: Explicit reuse terms (never assume \"public on GitHub\" grants permission without a license).\n4. Release checklist: Verify clean install (`npm ci`), run automated checks, confirm zero secrets tracked, tag the tested revision.\n\nTypical mistake\n\nWaiting until a project is \"perfect\" before writing setup instructions or copying a giant 20-page policy nobody reads. One honest page beats ten copied templates.\n\nExercise\n\nPick one small script or project you built. Draft a three-line `CONTRIBUTING.md` stating: how to run tests, what counts as a focused PR, and how contributors should report a bug.\n\nFurther reading and next step\n\nSee Open Source Guides: Starting an Open Source Project.\n\nNext lesson: Choose a technology stack with trade-offs."
+    },
+    {
+      "id": "technology-stacks/architecture",
+      "title": "Choose a technology stack with trade-offs",
+      "description": "Compare static sites, API backends, databases, caches, and deployment options by requirement.",
+      "href": "/technology-stacks/architecture/",
+      "headings": [
+        "Why it matters",
+        "Example: Choosing architecture layers",
+        "Typical mistake",
+        "Exercise",
+        "Further reading and next step"
+      ],
+      "commands": [],
+      "aliases": [
+        "stack",
+        "architecture",
+        "database",
+        "redis",
+        "vercel",
+        "ಆರ್ಕಿಟೆಕ್ಚರ್",
+        "आर्किटेक्चर"
+      ],
+      "summary": "Professional developers do not pick frameworks just because they are trending. They match each layer of a system to real requirements, team skills, and operating complexity.\n\nWhy it matters\n\nEvery dependency adds maintenance cost. Picking a static site plus lightweight API routes instead of a full database + auth stack can turn a three-week project into a reliable weekend launch.\n\nExample: Choosing architecture layers\n\n| Layer | Common options | Choose simpler when... | Add complexity when... |\n|---|---|---|---|\n| Frontend | Astro, React, Vue, Svelte | Mostly reading/content (`Astro` static + small islands) | Rich app-wide real-time state |\n| Backend & API | Astro API routes, Node.js, FastAPI, Go | A few stateless proxy/validation endpoints | Heavy background jobs or complex domains |\n| Database | LocalStorage, PostgreSQL, MongoDB | Single-device anonymous practice | Cross-device accounts & shared data |\n| Cache | In-memory TTL, Redis | Single instance, low traffic | Multi-region global rate limits or queues |\n| Deploy | Vercel, Docker, AWS | Zero-ops Git preview deploys | Custom OS packages or persistent workers |\n\nFor DevAtlas V1, using static Starlight docs + small React islands + serverless API routes + localStorage keeps lessons fast, private, and free of database failures.\n\nTypical mistake\n\nAdding PostgreSQL, Redis, Docker, and authentication before validating whether a single learner can finish the core exercise.\n\nExerc",
+      "body": "Professional developers do not pick frameworks just because they are trending. They match each layer of a system to real requirements, team skills, and operating complexity.\n\nWhy it matters\n\nEvery dependency adds maintenance cost. Picking a static site plus lightweight API routes instead of a full database + auth stack can turn a three-week project into a reliable weekend launch.\n\nExample: Choosing architecture layers\n\n| Layer | Common options | Choose simpler when... | Add complexity when... |\n|---|---|---|---|\n| Frontend | Astro, React, Vue, Svelte | Mostly reading/content (`Astro` static + small islands) | Rich app-wide real-time state |\n| Backend & API | Astro API routes, Node.js, FastAPI, Go | A few stateless proxy/validation endpoints | Heavy background jobs or complex domains |\n| Database | LocalStorage, PostgreSQL, MongoDB | Single-device anonymous practice | Cross-device accounts & shared data |\n| Cache | In-memory TTL, Redis | Single instance, low traffic | Multi-region global rate limits or queues |\n| Deploy | Vercel, Docker, AWS | Zero-ops Git preview deploys | Custom OS packages or persistent workers |\n\nFor DevAtlas V1, using static Starlight docs + small React islands + serverless API routes + localStorage keeps lessons fast, private, and free of database failures.\n\nTypical mistake\n\nAdding PostgreSQL, Redis, Docker, and authentication before validating whether a single learner can finish the core exercise.\n\nExercise\n\nYou are building a single-page documentation site with one server-side AI endpoint that must hide an API key. Decide whether you need a database right now and write one sentence explaining your trade-off.\n\nFurther reading and next step\n\nSee Astro documentation on rendering modes.\n\nNext lesson: Write focused regression tests."
     }
   ]
 }

@@ -1,4 +1,9 @@
-import { ProgressStateSchema, type LessonId, type ProgressState } from './contracts';
+import {
+  ProgressStateSchema,
+  type LessonId,
+  type ProgressState,
+  type SimulationId,
+} from './contracts';
 
 export const PROGRESS_STORAGE_KEY = 'devatlas.progress.v1';
 
@@ -9,6 +14,7 @@ export function createEmptyProgress(): ProgressState {
     version: 1,
     completed: [],
     practice: {},
+    simulations: [],
     updatedAt: new Date().toISOString(),
   };
 }
@@ -102,6 +108,25 @@ export function markLessonComplete(
     version: 1,
     completed: [...completedSet],
     practice: current.state.practice,
+    simulations: current.state.simulations ?? [],
+    updatedAt: new Date().toISOString(),
+  };
+  const saved = persistProgress(next, storage);
+  return { state: next, storageAvailable: saved };
+}
+
+export function recordSimulationPass(
+  simulationId: SimulationId,
+  storage?: StorageLike | null
+): { state: ProgressState; storageAvailable: boolean } {
+  const current = loadProgress(storage);
+  const simSet = new Set(current.state.simulations ?? []);
+  simSet.add(simulationId);
+  const next: ProgressState = {
+    version: 1,
+    completed: current.state.completed,
+    practice: current.state.practice,
+    simulations: [...simSet],
     updatedAt: new Date().toISOString(),
   };
   const saved = persistProgress(next, storage);
@@ -129,6 +154,7 @@ export function recordPracticeAttempt(
         passed,
       },
     },
+    simulations: current.state.simulations ?? [],
     updatedAt: new Date().toISOString(),
   };
   const saved = persistProgress(next, storage);

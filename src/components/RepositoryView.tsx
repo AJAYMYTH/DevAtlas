@@ -66,6 +66,31 @@ export function RepositoryView() {
 
   const liveRepoSlug = result && !result.sample ? `${result.owner}/${result.name}` : undefined;
 
+  // Strictly evidence-based signals computed from visible root filenames only (docs/08-MCP.md)
+  const rootSet = new Set((result?.rootNames ?? []).map((n) => n.toLowerCase()));
+  const orientationSignals: string[] = [];
+  if (rootSet.has('readme.md') || rootSet.has('readme')) {
+    orientationSignals.push('Start by reading README.md for purpose and setup notes.');
+  }
+  if (rootSet.has('contributing.md')) {
+    orientationSignals.push('CONTRIBUTING.md is present at root — check it before opening a PR.');
+  }
+  if (rootSet.has('package.json')) {
+    orientationSignals.push('package.json detected at root (JavaScript / Node.js ecosystem).');
+  }
+  if (rootSet.has('pyproject.toml') || rootSet.has('requirements.txt')) {
+    orientationSignals.push('Python manifest detected at root (pyproject.toml / requirements.txt).');
+  }
+  if (rootSet.has('dockerfile') || rootSet.has('compose.yml') || rootSet.has('docker-compose.yml')) {
+    orientationSignals.push('Container config detected at root (Dockerfile / Compose).');
+  }
+  if (rootSet.has('.github')) {
+    orientationSignals.push('.github directory present (may hold CI workflows, templates, or guides).');
+  }
+  if (rootSet.has('license') || rootSet.has('license.md')) {
+    orientationSignals.push('Root LICENSE file present.');
+  }
+
   return (
     <div>
       <div className="da-card">
@@ -152,6 +177,20 @@ export function RepositoryView() {
                       {name}
                     </code>
                   </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {orientationSignals.length > 0 && (
+            <div style={{ marginTop: '1rem' }}>
+              <h3 style={{ fontSize: '1rem', marginBottom: '0.35rem' }}>Quick orientation</h3>
+              <p className="da-hint" style={{ marginBottom: '0.35rem' }}>
+                Observed directly from root filenames only — no code was executed or inferred.
+              </p>
+              <ul style={{ margin: 0, paddingLeft: '1.25rem' }}>
+                {orientationSignals.map((sig) => (
+                  <li key={sig} style={{ marginBottom: '0.25rem' }}>{sig}</li>
                 ))}
               </ul>
             </div>

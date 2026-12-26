@@ -3,7 +3,7 @@
 ## Project Overview
 - **Purpose:** Accessible developer learning site for the Sarvam Year-End Hackathon 2026 (proposed track: **Learn a New Skill**).
 - **Core Outcome:** A beginner reads a lesson, asks a question in Kannada, Hindi, or English (preserving exact technical terms), practices improving a pull request description, and sees what changed.
-- **V1 Boundary:** English lesson bodies, 3 mentor languages, 6 complete starter lessons, 1 flagship Issue #17 PR practice exercise, local device progress, in-process read-only MCP server, optional public GitHub repo explorer. No accounts, DB, payments, ads, or OSSIES (reserved for V2).
+- **V1 Boundary:** English lesson bodies, 3 mentor languages, **20 complete lessons across 6 modules**, 1 flagship Issue #17 PR practice exercise, **4-scenario Interactive Engineering Simulator**, local device progress (`devatlas.progress.v1`), in-process read-only MCP server, optional public GitHub repo explorer with root orientation signals. No accounts, DB, payments, ads, or OSSIES (reserved for V2).
 - **Deadline:** Sprint ends 30 Dec 2026 00:00 IST; internal submission target 29 Dec 2026 20:00 IST.
 
 ## Technology Stack
@@ -25,18 +25,18 @@
 - `src/lib/server/` — `env.ts`, `http.ts`, `lesson-index.ts`, `github.ts`, `audio.ts`, `sarvam.ts`, `mcp.ts`, `mentor.ts`, `fixtures.ts`
 - `tests/` — 4 Vitest unit suites (23 tests) + Playwright E2E suite (`tests/e2e/devatlas.spec.ts`)
 
-## Implemented Features
-- All 6 starter lessons + Pagefind search (`13 HTML files` indexed).
+## Implemented Features (Day 2 — 26 Dec 2026 IST)
+- **20 complete lessons across 6 modules** (`mindset`, `tools`, `git-github`, `open-source`, `technology-stacks`/`engineering`, `ai`) + Pagefind search (`28 HTML files` indexed).
+- **Interactive Engineering Simulator** (`/practice/simulator/`, `SimulatorLab.tsx`, `src/lib/shared/simulator.ts`) with 4 realistic deterministic scenarios (`prod-500`, `failed-ci`, `branch-merge-rebase`, `ai-review`) + optional Sarvam mentor panel + local persistence (`simulations` array in `devatlas.progress.v1`, backwards-compatible).
 - Issue #17 flagship PR practice with diff/tree view gating, deterministic 3-check rubric, weak sample preset, Attempt 1 vs Attempt 2 comparison, copyable markdown, and follow-on reviewer reply check.
-- On-device progress (`devatlas.progress.v1`) with duplicate prevention, best-score retention, corruption recovery, blocked-storage fallback, and `<dialog>` reset confirmation.
-- Multilingual `MentorPanel` / `MentorDrawer` (Kannada, Hindi, English), `VoiceRecorder` (`saaras:v4` `codemix`/editable transcript, 25s cap), `SpeechPlayer` (`bulbul:v4-flash`, cached MP3 blob URL lifecycle).
-- Real in-process MCP SDK v2 read-only server (`get_lesson`, `search_docs`, `get_repository_info`) + bounded model tool-call orchestration (max 2 model calls, max 2 tools, fail-closed validation).
-- Safe public GitHub reader (`https://api.github.com`, no redirects, max 4 calls, HTML/image stripping) + bundled Issue #17 sample.
-- Truthful `README.md`, `.gitignore`, `.env.example`, and updated `STATUS.md`.
+- Upgraded `/progress/` with module-by-module completion (`X/20` lessons, `Y/4` simulator scenarios, `Z/3` PR checks) explicitly labeled as local practice completion only.
+- Repo Explorer (`RepositoryView.tsx`) enhanced with strictly evidence-based **Quick orientation** signals derived from visible root filenames only.
+- Live-verified Sarvam 105B + MCP `get_lesson`, Saaras v4 `codemix`, Bulbul v4-flash `kn-IN`, and GitHub `octocat/Hello-World`.
+- Live on Vercel at `https://devatlas-three.vercel.app` (`AI_ENABLED=false` until owner adds server env vars & WAF limits).
 
 ## Development Progress
-- **M0–M4:** **Live pass** — all 3 Sarvam products verified end-to-end through DevAtlas API routes (`sarvam-105b` + MCP `get_lesson`, `bulbul:v4-flash` `kn-IN`, `saaras:v4` `codemix` `kn-IN` preserving `Git` & `branch`), plus live GitHub `octocat/Hello-World`, real Chrome 159 UI, and clean rewritten `origin/main` history (`a919112`, `0f78a89`).
-- **M5 Release:** Pending Vercel preview deployment (with WAF rate limiting & server env vars), 90s demo recording, and final submission before 29 Dec 2026 20:00 IST.
+- **M0–M4:** **Live pass** — all 3 Sarvam products verified end-to-end, 20/20 lessons built, 4-scenario Engineering Simulator verified in real Chrome 159, `24/24` unit tests passing, `0` type errors/warnings/hints, clean `origin/main` history (`a919112`, `0f78a89`, `864c698`).
+- **M5 Release:** Deployed to **`https://devatlas-three.vercel.app`** (Day 1 build live; Day 2 ready to commit, push, and redeploy). Pending: owner adds Vercel env vars + WAF rate limits, enables `AI_ENABLED=true`, verifies live HTTPS mic/chat/TTS, records 90s demo, submits before 29 Dec 2026 20:00 IST.
 
 ## Bug Fixes (Verified in Real Chrome 159 via `agent-browser`)
 - Fixed `PracticeForm.tsx` `handleCheck()`: preserving `firstAttempt` (`if (!firstAttempt)`) so clicking `Revise draft` no longer overwrites Attempt 1 and hides the **Attempt comparison** card.

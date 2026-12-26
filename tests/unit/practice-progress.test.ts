@@ -10,9 +10,11 @@ import {
   loadProgress,
   markLessonComplete,
   recordPracticeAttempt,
+  recordSimulationPass,
   resetProgress,
   type StorageLike,
 } from '@/lib/shared/progress';
+import { SIMULATIONS } from '@/lib/shared/simulator';
 
 class MemoryStorage implements StorageLike {
   data = new Map<string, string>();
@@ -130,5 +132,29 @@ describe('Device progress storage (T10)', () => {
     const res = markLessonComplete('git-github/pull-requests', broken);
     expect(res.storageAvailable).toBe(false);
     expect(res.state.completed).toContain('git-github/pull-requests');
+  });
+
+  it('persists simulation passes without duplicates and preserves existing v1 state', () => {
+    const store = new MemoryStorage();
+    // Simulate older stored v1 object without `simulations` field
+    store.setItem(
+      PROGRESS_STORAGE_KEY,
+      JSON.stringify({
+        version: 1,
+        completed: ['git-github/branches'],
+        practice: { 'first-pr': { revision: 1, best: 3, passed: true } },
+        updatedAt: '2026-12-25T06:00:00Z',
+      })
+    );
+    expect(SIMULATIONS.length).toBe(4);
+    recordSimulationPass('prod-500', store);
+    recordSimulationPass('prod-500', store);
+    recordSimulationPass('ai-review', store);
+
+    const loaded = loadProgress(store);
+    expect(loaded.recoveredFromCorruption).toBe(false);
+    expect(loaded.state.completed).toEqual(['git-github/branches']);
+    expect(loaded.state.practice['first-pr']?.best).toBe(3);
+    expect(loaded.state.simulations).toEqual(['prod-500', 'ai-review']);
   });
 });
