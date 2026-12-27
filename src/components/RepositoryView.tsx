@@ -99,7 +99,7 @@ export function RepositoryView() {
           <div className="da-field">
             <label htmlFor={inputId}>Public GitHub repository</label>
             <span id={`${inputId}-hint`} className="da-hint">
-              Paste owner/repo or https://github.com/owner/repo. Read-only — DevAtlas never writes to GitHub.
+              Paste owner/repo or https://github.com/owner/repo to browse its README and contribution guide.
             </span>
             <input
               id={inputId}
@@ -189,7 +189,7 @@ export function RepositoryView() {
             <div style={{ marginTop: '1rem' }}>
               <h3 style={{ fontSize: '1rem', marginBottom: '0.35rem' }}>Quick orientation</h3>
               <p className="da-hint" style={{ marginBottom: '0.35rem' }}>
-                Observed directly from root filenames only — no code was executed or inferred.
+                Based on the visible root files.
               </p>
               <ul style={{ margin: 0, paddingLeft: '1.25rem' }}>
                 {orientationSignals.map((sig) => (

@@ -56,15 +56,17 @@ To enable live Sarvam calls locally, configure `SARVAM_API_KEY` in the ignored `
 ## Verification commands
 
 ```bash
-npm run check       # Rebuild index, validate all 20 lessons, run astro check (0 errors)
-npm test            # Run Vitest unit & real in-process MCP SDK v2 tests (24/24 passed)
-npm run build       # Rebuild index, prerender 28 HTML pages, Pagefind + Vercel bundle
+npm run check         # Rebuild index, validate all 20 lessons, run astro check (0 errors)
+npm test              # Run Vitest unit, MCP v2, integrity & API safety tests (29/29 passed)
+npm run build         # Rebuild index, prerender 28 HTML pages, Pagefind + Vercel bundle
+npm run verify:build  # Crawl dist/client: 1,302 links, single <h1>, no placeholders, no leaks
 ```
 
-Opt-in bounded live smoke test (spends minimal Sarvam credits; logs status/model/latency only):
+Opt-in bounded live smoke test (spends minimal Sarvam credits; logs status/model/language/latency only):
 
 ```bash
 ALLOW_LIVE_SMOKE=true node --env-file=.env.local scripts/smoke-live.mjs
+ALLOW_LIVE_SMOKE=true node --env-file=.env.local scripts/smoke-live.mjs --all-langs --repo
 ```
 
 ## Architecture and privacy

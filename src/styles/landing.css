@@ -1,0 +1,536 @@
+/*
+ * DevAtlas Landing Page — built on DESIGN.md tokens imported via custom.css.
+ * Scoped with .da-lp-* classes so Starlight docs styles are unaffected.
+ */
+
+.da-lp-body {
+  margin: 0;
+  background: var(--da-bg);
+  color: var(--da-text);
+  font-family: var(--da-font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.da-lp-skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 0.65rem 1rem;
+  background: var(--da-primary);
+  color: var(--da-on-primary);
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: 0 0 var(--da-radius-sm) 0;
+}
+
+.da-lp-skip:focus {
+  left: 0;
+}
+
+.da-lp-container {
+  width: 100%;
+  max-width: 78rem; /* ~1248px matching DESIGN.md 1280px marketing container */
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  box-sizing: border-box;
+}
+
+@media (min-width: 768px) {
+  .da-lp-container {
+    padding-inline: 2rem;
+  }
+}
+
+/* Sticky top navigation bar (nav-bar-light from DESIGN.md) */
+.da-lp-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--da-bg);
+  border-bottom: 1px solid var(--da-hairline-cool);
+}
+
+.da-lp-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 64px;
+}
+
+.da-lp-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--da-text);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+}
+
+.da-lp-brand-mark {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  background: var(--da-primary);
+  display: inline-block;
+}
+
+.da-lp-nav-links {
+  display: none;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+@media (min-width: 900px) {
+  .da-lp-nav-links {
+    display: flex;
+  }
+}
+
+.da-lp-nav-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 36px;
+  padding: 0.45rem 0.72rem;
+  border-radius: var(--da-radius-sm);
+  color: var(--da-text-muted);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: color 140ms ease, background-color 140ms ease;
+}
+
+.da-lp-nav-links a:hover {
+  color: var(--da-text);
+  background: var(--da-surface);
+}
+
+.da-lp-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.da-lp-header-cta {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .da-lp-header-cta {
+    display: inline-flex;
+  }
+}
+
+/* Mobile menu (<details>) */
+.da-lp-mobile-menu {
+  position: relative;
+}
+
+@media (min-width: 900px) {
+  .da-lp-mobile-menu {
+    display: none;
+  }
+}
+
+.da-lp-mobile-summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  height: 38px;
+  padding-inline: 0.65rem;
+  border-radius: var(--da-radius-sm);
+  border: 1px solid var(--da-border);
+  background: var(--da-bg);
+  color: var(--da-text);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.da-lp-mobile-summary::-webkit-details-marker {
+  display: none;
+}
+
+.da-lp-mobile-menu[open] .da-lp-mobile-panel {
+  transform-origin: top right;
+  animation: t-menu-pop-in 160ms var(--t-ease-out) both;
+}
+
+.da-lp-mobile-panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 120;
+  width: min(17rem, calc(100vw - 2rem));
+  padding: 0.5rem;
+  border-radius: var(--da-radius-md);
+  border: 1px solid var(--da-border);
+  background: color-mix(in srgb, var(--da-bg) 95%, transparent);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--da-shadow-2);
+  display: grid;
+  gap: 0.2rem;
+}
+
+.da-lp-mobile-panel a {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0.45rem 0.75rem;
+  border-radius: var(--da-radius-sm);
+  color: var(--da-text);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.da-lp-mobile-panel a:hover {
+  background: var(--da-surface-raised);
+}
+
+/* Alternating section bands (#ffffff / #fafafa) */
+.da-lp-band {
+  padding-block: 4rem;
+  border-top: 1px solid var(--da-hairline-cool);
+  background: var(--da-bg);
+}
+
+.da-lp-band-soft {
+  background: var(--da-surface);
+}
+
+@media (min-width: 1024px) {
+  .da-lp-band {
+    padding-block: 5.25rem;
+  }
+}
+
+/* Hero band */
+.da-lp-hero {
+  padding-block: 3.5rem 2.75rem;
+  background: var(--da-bg);
+}
+
+@media (min-width: 1024px) {
+  .da-lp-hero {
+    padding-block: 5rem 3.5rem;
+  }
+}
+
+.da-lp-hero-copy {
+  max-width: 48rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.da-lp-eyebrow {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.da-lp-h1 {
+  margin: 0 auto 1.25rem auto;
+  font-size: clamp(2.15rem, 5.2vw, 4rem); /* 34px -> 64px display-xxl */
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--da-text);
+  max-width: 17ch;
+}
+
+.da-lp-lead {
+  margin: 0 auto;
+  font-size: clamp(1rem, 1.8vw, 1.15rem);
+  line-height: 1.55;
+  color: var(--da-text-muted);
+  max-width: 56ch;
+}
+
+.da-lp-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.7rem;
+  margin-top: 1.85rem;
+}
+
+.da-lp-hero .da-mockup-stage {
+  margin-top: 3rem;
+  margin-bottom: 0;
+}
+
+/* Section header */
+.da-lp-section-head {
+  max-width: 44rem;
+  margin-bottom: 2.25rem;
+}
+
+.da-lp-kicker {
+  display: inline-block;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--da-primary-deep);
+  margin-bottom: 0.5rem;
+}
+
+:root[data-theme='dark'] .da-lp-kicker {
+  color: var(--da-primary);
+}
+
+.da-lp-h2 {
+  margin: 0 0 0.65rem 0;
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem); /* display-lg / xl */
+  font-weight: 500;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  color: var(--da-text);
+}
+
+.da-lp-sub {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--da-text-muted);
+}
+
+/* 4-step "How a developer thinks" grid */
+.da-lp-steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .da-lp-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .da-lp-steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.da-lp-step-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem;
+  border-radius: var(--da-radius-lg);
+  border: 1px solid var(--da-border);
+  background: var(--da-bg);
+  text-decoration: none;
+  color: var(--da-text);
+  transition: transform 180ms var(--t-ease-out), border-color 180ms var(--t-ease-out);
+}
+
+.da-lp-step-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--da-border-strong);
+}
+
+.da-lp-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--da-radius-sm);
+  border: 1px solid var(--da-border);
+  background: var(--da-surface);
+  font-family: var(--da-font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--da-text-muted);
+  margin-bottom: 0.85rem;
+}
+
+.da-lp-step-card h3 {
+  margin: 0 0 0.4rem 0;
+  font-size: 1.075rem;
+  font-weight: 500;
+  color: var(--da-text);
+}
+
+.da-lp-step-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--da-text-muted);
+}
+
+.da-lp-step-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--da-text);
+}
+
+/* 6-module curriculum grid (all 20 lessons linked directly) */
+.da-lp-modules {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+}
+
+@media (min-width: 768px) {
+  .da-lp-modules {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .da-lp-modules {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.da-lp-module-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  border-radius: var(--da-radius-lg);
+  border: 1px solid var(--da-border);
+  background: var(--da-bg);
+}
+
+.da-lp-module-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--da-hairline-cool);
+}
+
+.da-lp-module-head h3 {
+  margin: 0;
+  font-size: 1.075rem;
+  font-weight: 500;
+  color: var(--da-text);
+}
+
+.da-lp-module-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.da-lp-module-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.4rem 0.55rem;
+  border-radius: var(--da-radius-sm);
+  color: var(--da-text-secondary);
+  text-decoration: none;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.da-lp-module-list a:hover {
+  background: var(--da-surface-raised);
+  color: var(--da-text);
+}
+
+/* Multilingual mentor split showcase */
+.da-lp-mentor-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .da-lp-mentor-grid {
+    grid-template-columns: 1fr 1.05fr;
+    gap: 2.5rem;
+  }
+}
+
+.da-lp-lang-cards {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.da-lp-lang-card {
+  padding: 1.15rem 1.25rem;
+  border-radius: var(--da-radius-lg);
+  border: 1px solid var(--da-border);
+  background: var(--da-bg);
+}
+
+.da-lp-lang-card p {
+  margin: 0.4rem 0 0 0;
+  font-size: 0.9375rem;
+  color: var(--da-text-secondary);
+}
+
+/* Closing CTA band */
+.da-lp-cta-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.25rem;
+  padding: 3rem 1.5rem;
+  border-radius: var(--da-radius-xl);
+  border: 1px solid var(--da-border);
+  background: var(--da-canvas-night);
+  color: var(--da-on-dark);
+}
+
+.da-lp-cta-box h2 {
+  margin: 0;
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--da-on-dark);
+  max-width: 24ch;
+}
+
+.da-lp-cta-box p {
+  margin: 0;
+  max-width: 50ch;
+  color: #c4c4c4;
+  font-size: 1rem;
+}
+
+/* Footer wrapper */
+.da-lp-footer {
+  border-top: 1px solid var(--da-border);
+  background: var(--da-bg);
+  color: var(--da-text-muted);
+  font-size: 0.8125rem;
+  padding-block: 3rem 2rem;
+}
+
+.da-lp-footer .da-footer {
+  margin-top: 0;
+  padding: 0;
+  border-top: none;
+}
+
+/* Concept visuals spacing inside practice band */
+.da-lp-visuals {
+  margin-top: 2rem;
+}

@@ -19,7 +19,7 @@ Every dependency adds maintenance cost. Picking a static site plus lightweight A
 | **Cache** | In-memory TTL, Redis | Single instance, low traffic | Multi-region global rate limits or queues |
 | **Deploy** | Vercel, Docker, AWS | Zero-ops Git preview deploys | Custom OS packages or persistent workers |
 
-For DevAtlas V1, using **static Starlight docs + small React islands + serverless API routes + localStorage** keeps lessons fast, private, and free of database failures.
+For DevAtlas, using **static Starlight docs + small React islands + serverless API routes + localStorage** keeps lessons fast, private, and free of database failures.
 
 ## Typical mistake
 

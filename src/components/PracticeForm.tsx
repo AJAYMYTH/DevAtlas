@@ -226,7 +226,7 @@ export function PracticeForm() {
         </div>
 
         <div className="da-card">
-          <h2 style={{ fontSize: '1.2rem' }}>Skill checks (3 deterministic checks)</h2>
+          <h2 style={{ fontSize: '1.2rem' }}>Skill checks</h2>
           <p className="da-hint" style={{ marginBottom: '0.85rem' }}>
             The score measures these three structured choices only. It does not automatically grade your free-text prose.
           </p>
@@ -454,8 +454,9 @@ export function PracticeForm() {
       </div>
 
       <p className="da-hint">
-        Next step: <a href="/git-github/reviews/">Review the code review lesson</a> or{' '}
-        <a href="/progress/">check your on-device progress</a>. No external GitHub pull request is created.
+        Next step: try the <a href="/practice/simulator/">Engineering Simulator</a>,{' '}
+        <a href="/git-github/reviews/">read the code review lesson</a>, or{' '}
+        <a href="/progress/">view your progress</a>.
       </p>
     </div>
   );

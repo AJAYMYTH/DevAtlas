@@ -189,7 +189,7 @@ export function formatPrMarkdown(
     verifiedLine,
     '',
     '---',
-    '_Local DevAtlas practice draft (Issue #17 fictional sample). No GitHub PR was created._',
+    '_Draft prepared in DevAtlas (Issue #17 sample)._',
   ].join('\n');
 }
 

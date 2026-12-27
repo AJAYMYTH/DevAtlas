@@ -12,6 +12,7 @@
     "check": "npm run index && node scripts/validate-content.mjs && astro check",
     "test": "npm run index && vitest run",
     "build": "npm run index && astro build",
+    "verify:build": "node scripts/verify-build.mjs",
     "preview": "astro preview",
     "test:e2e": "playwright test",
     "smoke:live": "node scripts/smoke-live.mjs"

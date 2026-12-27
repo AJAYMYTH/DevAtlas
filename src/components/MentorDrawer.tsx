@@ -30,7 +30,7 @@ export function MentorDrawer({ lessonId }: MentorDrawerProps) {
 
       <dialog ref={dialogRef} className="da-mentor-dialog" aria-labelledby={titleId}>
         <div className="da-mentor-dialog-header">
-          <h1 id={titleId}>Mentor: {lessonTitle}</h1>
+          <h2 id={titleId}>Mentor: {lessonTitle}</h2>
           <button
             type="button"
             className="da-btn da-btn-sm"

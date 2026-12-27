@@ -1,54 +1,49 @@
 # Build record
 
-Updated 26 December 2026 IST (Day 2). **Live on Vercel at `https://devatlas-three.vercel.app`** (`AI_ENABLED=false` safely until owner adds server env vars & WAF rate limits). Expanded curriculum from 6 → **20 complete lessons across 6 modules**, added the **4-scenario Interactive Engineering Simulator (`/practice/simulator/`)**, added direct-evidence **Quick orientation** signals to Repo Explorer, and upgraded `/progress/` with module-by-module completion. All 3 Sarvam products (`sarvam-105b`, `saaras:v4`, `bulbul:v4-flash`), in-process MCP v2, live GitHub reading, and real Chrome 159 UI are verified.
+Updated 27 December 2026 IST (Day 3). All V1 + R9 building blocks are implemented and verified offline (excluding OSSIES, which remains V2 per `docs/14-OSSIES.md`). **Repository pushed through `0957643` on `origin/main`**, including the 20-lesson curriculum, 4-scenario Engineering Simulator, `DESIGN.md` redesign, voice/mentor hardening, and automated build/link verification. Production keeps `AI_ENABLED=false` safely until owner adds Vercel server env vars and WAF rate limits.
 
 | Milestone | State | Evidence or blocker | Next action |
 |---|---|---|---|
-| M0 Environment | Local pass | Node `v22.23.4`, `astro@7.5.3`, `@astrojs/starlight@0.43.4`, `@astrojs/react@7.1.11`, `@astrojs/vercel@12.0.3`, `@modelcontextprotocol/*@2.6.0`, `zod@4.6.7`. Clean history on `origin/main` (`a919112`, `0f78a89`, `864c698`). | Commit & push Day 2 changes. |
-| M1 Lesson and mentor | Live pass | `sarvam-105b` + in-process MCP `get_lesson` **live pass** (`kn-IN`, HTTP 200, `5697ms`, `simulated: false`, `toolSelection: 'mcp-deterministic'`, `maxTokens: 3072`, safe partial-JSON extraction). Mentor selector now covers all 20 lessons. | Enable `AI_ENABLED=true` + WAF on Vercel. |
-| M2 Practice & Ecosystem | Local pass (Chrome 159) | **All 20 lessons** across 6 modules (`problem-solving` through `ai/mcp`) built & validated. Issue #17 PR practice (`0/3` -> `3/3` + Attempt comparison) + **4-scenario Engineering Simulator** (`prod-500`, `failed-ci`, `branch-merge-rebase`, `ai-review`) verified in Chrome 159 (`scrollW: 360` at mobile). Upgraded `/progress/` shows honest local module breakdown (`X/20`, `Y/4`, `Z/3`). | Push Day 2 & redeploy to Vercel. |
-| M3 Voice | Live pass | `POST /api/speech` (`bulbul:v4-flash`, `kn-IN`, HTTP 200, `468ms`, `audioBase64Len: 42352`) and `POST /api/transcribe` (`saaras:v4`, `codemix`, `kn-IN`, HTTP 200, `374ms`, `'Git-ನಲ್ಲಿ branch ಯಾಕೆ ಬೇಕು?'`, `preservedGit: true`, `preservedBranch: true`) **both live pass**. | Test live HTTPS mic capture on Vercel once enabled. |
-| M4 MCP and repository | Live pass | In-process MCP SDK v2 (`get_lesson`, `search_docs`, `get_repository_info`) + live `POST /api/repository` (`octocat/Hello-World`, HTTP 200, `1669ms`, `sample: false`). Added direct-evidence **Quick orientation** signals computed strictly from root filenames. | Keep sample fallback for rate limits. |
-| M5 Release | Deployed (AI off) | Live at **`https://devatlas-three.vercel.app`** (signed-out HTML/API checks passed). Day 2 build ready to redeploy (`28 HTML files`, `24/24` tests, `0` errors). | Push Day 2, add Vercel env vars + WAF limits, redeploy `--prod`, record 90s demo, submit before 29 Dec 20:00 IST. |
+| M0 Environment | Local pass | Node `v22.23.4`, `astro@7.5.3`, `@astrojs/starlight@0.43.4`, `@astrojs/react@7.1.11`, `@astrojs/vercel@12.0.3`, `@modelcontextprotocol/*@2.6.0`, `zod@4.6.7`. Clean history on `origin/main` (`a919112`, `0f78a89`, `864c698`, `0b29181`, `0957643`). | Commit & push Day 3 verification fixes. |
+| M1 Lesson and mentor | Live pass (`kn-IN`) | `sarvam-105b` + in-process MCP `get_lesson` **live pass** (`kn-IN`, HTTP 200, `5697ms`, `simulated: false`, `toolSelection: 'mcp-deterministic'`, `maxTokens: 3072`, plain-text/partial-JSON guard). Local HTTP contract checks passed (`200` fixture, `403` bad origin, `405` GET). | Owner runs `--all-langs` smoke test for `hi-IN` and `en-IN`, enables `AI_ENABLED=true` + WAF on Vercel. |
+| M2 Practice & Ecosystem | Local pass | **All 20 lessons** across 6 modules, Issue #17 PR practice (`0/3` -> `3/3` + Attempt comparison + simulator follow-on link), **4-scenario Engineering Simulator**, and upgraded `/progress/` with named simulator scenarios and module breakdown. Fixed duplicate `<h1>` inside `<dialog>` modals in `MentorDrawer.tsx` and `ProgressView.tsx`. | Install Chromium locally & run `npm run test:e2e`. |
+| M3 Voice | Live pass (`kn-IN`) | `POST /api/speech` (`bulbul:v4-flash`, `kn-IN`, HTTP 200, `468ms`) and `POST /api/transcribe` (`saaras:v4`, `codemix`, `kn-IN`, HTTP 200, `374ms`, preserved `Git` & `branch`) logged Day 1. Day 3 HTTP contract checks passed (`200` speech fixture, `415` wrong STT media type). | Test live HTTPS mic capture + playback on Vercel once enabled. |
+| M4 MCP and repository | Live pass | In-process MCP SDK v2 (`get_lesson`, `search_docs`, `get_repository_info`) + live `POST /api/repository` (`octocat/Hello-World`, HTTP 200, `1669ms`, `sample: false`) + root-filename **Quick orientation** signals. Day 3 verified `400` rejection on foreign hosts. | Keep sample fallback for GitHub rate limits. |
+| M5 Release | Local build verified; owner release actions pending | `npm run check` (`47` files, `0` errors), `npm test` (`29/29`), `npm run build` (`28` HTML files), `npm run verify:build` (`1302` internal links, `0` broken, `0` duplicate `<h1>`, `0` placeholders, `0` leaked env names). Live URL: `https://devatlas-three.vercel.app`. | Push Day 3 fixes, confirm Vercel serves latest commit, choose `LICENSE`, add env vars + WAF limits, redeploy `--prod`, record 90s demo, submit before **29 Dec 2026, 20:00 IST**. |
 
-## Verification log (2026-12-26 IST — Day 2)
+## Verification log (2026-12-27 IST — Day 3)
 
-- `ASTRO_TELEMETRY_DISABLED=1 XDG_CONFIG_HOME=/tmp/xdg-config npm run check` — **exit 0** (`20 published lesson(s)`, `43 files`, **0 errors, 0 warnings, 0 hints**)
-- `npm test` — **exit 0** (`4/4` files, **`24/24` tests passed** including backwards-compatible `simulations` persistence in `devatlas.progress.v1`)
-- `ASTRO_TELEMETRY_DISABLED=1 XDG_CONFIG_HOME=/tmp/xdg-config npm run build` — **exit 0** (`28` static HTML routes prerendered, Pagefind indexed `28` files in `51ms`, Vercel bundle built in `4.20s`)
-- **UI redesign from `DESIGN.md` (2026-12-26 IST):**
-  - Applied monochrome white / `#fafafa` / `#1c1c1c` canvas ladder + single signature emerald `#3ecf8e` primary (with `#171717` ink on green CTAs) + Inter weight-500 tight-tracked display headings with Noto Sans Kannada/Devanagari fallbacks (`astro.config.mjs`, `src/styles/custom.css`).
-  - Redesigned `/` (`src/pages/index.astro`) with editorial hero, composited two-pane DevAtlas UI mockup (dark diff + MCP pane + light Kannada mentor pane), 3-column ecosystem grid with one dark `#1c1c1c` featured card, and clean starter path.
-  - Redesigned multi-column footer (`src/components/SiteFooter.astro`), keeping single `<footer>` landmark.
-  - Fixed live mentor JSON leak (`sarvam.ts`, `MentorPanel.tsx`, `SpeechPlayer.tsx`): plain-text prompt + unclosed JSON extraction + backtick stripping; verified live `POST /api/chat` (`kn-IN`, `4710ms`, `hasRawJson: false`, `hasBackticks: false`).
-  - Fixed `/api/transcribe` `503` UI handling (`VoiceRecorder.tsx`) and `/api/speech` `504` timeout + explicit `Retry audio` UX (`25_000ms` timeout, `<= 320` char sentence summary).
-  - Visually inspected real Chrome 159 screenshots (`home-polish-light.png`, `home-polish-dark.png`, `practice-light-design.png`); verified dark-mode secondary buttons (`bg: rgb(36, 36, 36)`, `color: rgb(245, 245, 245)`, `border: rgb(63, 63, 63)`), `/favicon.svg`, Lucide icons, `anime.js` motion, `transition.dev`-style drawer/nav transitions, 3 pointer-reactive isometric 3D SVG concept visuals, `h1Count: 1`, and `overflow: false` at `360px` across `/`, `/practice/first-pr/`, `/practice/simulator/`, `/mentor/`.
-  - Re-ran `npm run check` (`45 files`, 0 errors/warnings/hints), `npm test` (`24/24`), and `npm run build` (`28 HTML files`, Vercel bundle ready).
-- Real Chrome 159 (`agent-browser` session `devatlas-day2`):
-  - Verified `/practice/simulator/` (`1. Production`, `2. CI/CD`, `3. Git`, `4. AI-Assisted`), solved `prod-500` -> `Scenarios solved: 1/4`, `Good engineering call!`
-  - Verified `/progress/` persisted `Lessons completed: 0 of 20`, `Simulator scenarios: 1 of 4`, `Curriculum by module`
-  - Verified `/explorer/` (`Open Issue 17 sample`)
-  - Verified `360px` mobile viewport (`scrollW: 360, clientW: 360, overflow: false`) and zero uncaught errors
-  - Visually inspected `simulator-desktop.png`
+- Fixed `src/pages/privacy.astro`: added solved Engineering Simulator scenario IDs to on-device storage disclosure and aligned Bulbul TTS length note to `up to 320 characters` (matching `SpeechPlayer.tsx`).
+- Fixed duplicate `<h1>` inside `<dialog>` modals in `src/components/MentorDrawer.tsx` (+ `.da-mentor-dialog-header h2` in `src/styles/custom.css`) and `src/components/ProgressView.tsx`.
+- Enhanced `src/components/ProgressView.tsx` with a named **Engineering Simulator scenarios** completion list (4 scenarios with `Completed` / `Not solved` badges).
+- Added direct link in `src/components/PracticeForm.tsx` connecting the follow-on practice path to `/practice/simulator/` (failed CI lockfile build).
+- Upgraded `scripts/smoke-live.mjs` with `max_tokens: 3072`, `--lang=en-IN|hi-IN|kn-IN`, `--all-langs`, and `--repo` (strictly opt-in behind `ALLOW_LIVE_SMOKE=true`; never auto-run).
+- Added `tests/unit/integrity-and-api.test.ts` (curriculum/index/simulator alignment, strict env flag parsing, `NODE_ENV=production` fixture disable, origin/media/size/no-store/rate-limit checks).
+- Added `scripts/verify-build.mjs` (`npm run verify:build`) checking all 28 built HTML files, 1,302 internal links, single `<h1>`, placeholder text, env-var leakage, and dynamic Vercel function separation.
+- Expanded `tests/e2e/devatlas.spec.ts` to cover all 20 lessons, Engineering Simulator + `/progress/` persistence, corrupted `localStorage` recovery, Escape dismissal on Reset dialog & Mentor drawer, Repo Explorer Quick orientation, and 360/768/1440px checks across all app routes.
+- `ASTRO_TELEMETRY_DISABLED=1 XDG_CONFIG_HOME=/tmp/xdg-config npm run check` — **exit 0** (`20` lessons, `47` files, **0 errors, 0 warnings, 0 hints**).
+- `npm test` — **exit 0** (`5/5` files, **`29/29` tests passed**).
+- `ASTRO_TELEMETRY_DISABLED=1 XDG_CONFIG_HOME=/tmp/xdg-config npm run build && npm run verify:build` — **exit 0** (`28` HTML files, `1302` internal links checked, `0` broken, `0` duplicate `<h1>`, `0` placeholders, `0` leaked env names, dynamic Vercel output present).
+- Local `astro dev` HTTP + API smoke test (`AI_ENABLED=false DEVATLAS_TEST_FIXTURE=true`) — **exit 0**: 11 routes HTTP `200` with single `<h1>`; `/api/chat` `200` (`simulated: true`, `mcp-deterministic`, `["get_lesson"]`); cross-origin `403`; `GET /api/chat` `405`; `/api/speech` `200` (`audio/mpeg` fixture); `/api/repository` foreign host `400`; `/api/transcribe` wrong media type `415`; `/privacy/` sync verified.
+- **Not run in sandbox:** Playwright Chromium E2E (`npm run test:e2e`) and `agent-browser` headless Chrome (no browser binary installed in sandbox environment). No live Sarvam credits spent today.
 
-## Previous verification (2026-12-25 IST — Day 1)
+## Previous verification
 
-- Live end-to-end Sarvam + GitHub route checks passed (`sarvam-105b` `5697ms`, `bulbul:v4-flash` `468ms`, `saaras:v4` `374ms`, `octocat/Hello-World` `1669ms`).
-- Real Chrome 159 fixed `Attempt comparison` overwrite bug, duplicate `<h1>` on `/`, generic link labels, and button-row alignment.
-- Clean orphan Git history pushed (`a919112`, `0f78a89`, `864c698`); old exposed key rotated by owner.
-- First Vercel deployment live at `https://devatlas-three.vercel.app` (`17s`).
-- Live hackathon rule noted on event page: **"Up to 5 posts count for points"**.
+- **2026-12-26 IST (Day 2):** Expanded 6 → 20 lessons, added 4-scenario Engineering Simulator, added Repo Explorer Quick orientation, applied `DESIGN.md` redesign, Lucide icons, `anime.js` motion, 3 isometric SVG concept visuals, hardened mentor plain-text/JSON parsing & TTS timeout; verified in real Chrome 159 (`0b29181`, `0957643`).
+- **2026-12-25 IST (Day 1):** Live end-to-end Sarvam + GitHub route checks passed (`sarvam-105b` `5697ms`, `bulbul:v4-flash` `468ms`, `saaras:v4` `374ms`, `octocat/Hello-World` `1669ms`); clean orphan Git history pushed; first Vercel deployment live at `https://devatlas-three.vercel.app`.
 
 ## Decisions and cuts
 
-- Added all 14 remaining planned lessons (`6 → 20`) and the 4-scenario Engineering Simulator based on the owner's vision review.
-- Kept **out of V1**: Supabase Auth/DB (localStorage keeps V1 fast & account-free), OSSIES (`docs/14-OSSIES.md`, V2 only), employability scoring claims (counts reflect local practice only), heavy onboarding wizard.
-- Repo Explorer **Quick orientation** signals are strictly derived from visible root filenames (no inferred scripts or executed code).
+- Kept **out of V1**: OSSIES (`docs/14-OSSIES.md`, V2 only), Supabase Auth/DB, employability scoring claims, ads, payments.
+- Private filled `EVIDENCE.md` and `SUBMISSION.md` are intentionally **not** created in the public repo (keep copies outside Git per `templates/` and `docs/09-SAFETY.md`).
+- `LICENSE` left for explicit owner choice per `docs/12-DEPLOY.md`.
 
-## Owner actions
+## Owner actions (cannot be performed offline/without authorization)
 
-- [ ] Review & push Day 2 updates (`git push origin main`), then redeploy to Vercel (`vercel deploy --prod`) so `https://devatlas-three.vercel.app` serves all 20 lessons + Engineering Simulator.
-- [ ] Add server-only Vercel env vars (`SARVAM_API_KEY`, etc.), enable Vercel WAF rate limiting for `/api/*`, set `AI_ENABLED=true`, and test signed-out HTTPS mic/chat/TTS.
-- [ ] Post Day 2 progress update on X (`@SarvamAI @SarvamForDevs #SarvamYearEndHackathon`) and submit URL in **Add a social post**.
-- [ ] Submit the `sarvam-105b` reasoning-token observation to **Product feedback (+10 pts)** if not already sent.
-- [ ] Record 90-second demo and submit via the official final channel before **29 Dec 2026, 20:00 IST**.
+- [ ] Review and push Day 3 updates (`git push origin main`), and confirm Vercel production deploys the latest commit.
+- [ ] Choose and add a `LICENSE` file if declaring open-source reuse permissions.
+- [ ] Install Chromium (`npx playwright install chromium`) and run `npm run test:e2e` (plus `npm ci` clean-checkout check).
+- [ ] Add server-only Vercel env vars (`SARVAM_API_KEY`, model vars), enable **Vercel WAF rate limiting** on `/api/*`, set `AI_ENABLED=true`, and redeploy `--prod`.
+- [ ] Run bounded live check (`ALLOW_LIVE_SMOKE=true node --env-file=.env.local scripts/smoke-live.mjs --all-langs --repo`) and test signed-out HTTPS mic/chat/TTS on Vercel.
+- [ ] Check Discord for updated submission instructions; post X progress update(s) and submit social URL(s); submit `sarvam-105b` feedback note if unsent.
+- [ ] Record 90-second demo video, verify links signed out, and submit final official form before **29 Dec 2026, 20:00 IST** (cutoff: 30 Dec 00:00 IST).

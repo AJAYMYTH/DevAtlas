@@ -912,7 +912,7 @@ dialog::backdrop {
   background: var(--da-surface);
 }
 
-.da-mentor-dialog-header h1 {
+.da-mentor-dialog-header h2 {
   font-size: 1.05rem;
   font-weight: 500;
   letter-spacing: -0.01em;
@@ -1288,21 +1288,313 @@ dialog::backdrop {
   height: 15px;
 }
 
-/* Match Starlight's header theme <select> cleanly to DESIGN.md */
-starlight-theme-select select {
+/* ============================================================================
+ * Custom ThemeMenu (replaces Starlight native <select>) & transitions.dev menus
+ * ========================================================================== */
+@keyframes t-menu-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes t-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes t-icon-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.75) rotate(-14deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.t-theme-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.t-theme-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 36px;
+  padding: 0.4rem 0.65rem;
   border-radius: var(--da-radius-sm);
   border: 1px solid var(--da-border);
   background: var(--da-bg);
   color: var(--da-text);
   font-family: var(--da-font-sans);
   font-size: 0.85rem;
-  padding: 0.35rem 1.75rem 0.35rem 2rem;
+  font-weight: 500;
+  line-height: 1;
   cursor: pointer;
-  transition: border-color var(--t-dur-fast) var(--t-ease-out);
+  white-space: nowrap;
+  transition:
+    border-color var(--t-dur-fast) var(--t-ease-out),
+    background-color var(--t-dur-fast) var(--t-ease-out),
+    box-shadow var(--t-dur-fast) var(--t-ease-out);
 }
 
-starlight-theme-select select:hover {
+.t-theme-trigger:hover {
   border-color: var(--da-border-strong);
+  background: var(--da-surface);
+}
+
+.t-theme-trigger[aria-expanded='true'] {
+  border-color: var(--da-border-strong);
+  background: var(--da-surface);
+}
+
+/* Clean single focus ring (no double green native select border) */
+.t-theme-trigger:focus-visible,
+.t-nav-trigger:focus-visible,
+.t-dropdown-trigger:focus-visible,
+.t-theme-option:focus-visible,
+.t-nav-item:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--da-focus);
+}
+
+.t-theme-icon-swap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  animation: t-icon-pop 180ms var(--t-ease-spring) both;
+}
+
+.t-theme-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 120;
+  min-width: 9.25rem;
+  list-style: none;
+  margin: 0 !important;
+  padding: 0.35rem;
+  border-radius: var(--da-radius-md);
+  border: 1px solid var(--da-border);
+  background: color-mix(in srgb, var(--da-bg) 94%, transparent);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--da-shadow-2);
+  transform-origin: top right;
+  animation: t-menu-pop-in 150ms var(--t-ease-out) both;
+}
+
+.mobile-preferences .t-theme-menu {
+  right: auto;
+  left: 0;
+  transform-origin: top left;
+}
+
+.t-theme-menu > li {
+  margin: 0 !important;
+  animation: t-item-in 180ms var(--t-ease-out) both;
+  animation-delay: calc(var(--item-i, 0) * 28ms);
+}
+
+.t-theme-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 36px;
+  padding: 0.45rem 0.65rem;
+  border: none;
+  border-radius: var(--da-radius-sm);
+  background: transparent;
+  color: var(--da-text);
+  font-family: var(--da-font-sans);
+  font-size: 0.85rem;
+  font-weight: 400;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 120ms var(--t-ease-out), color 120ms var(--t-ease-out);
+}
+
+.t-theme-option.is-active,
+.t-theme-option:hover {
+  background: var(--da-surface-raised);
+}
+
+.t-theme-option.is-selected {
+  font-weight: 500;
+}
+
+.t-theme-option-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.t-theme-option-icon {
+  color: var(--da-text-muted);
+}
+
+.t-theme-option.is-selected .t-theme-option-icon {
+  color: var(--da-primary-deep);
+}
+
+:root[data-theme='dark'] .t-theme-option.is-selected .t-theme-option-icon {
+  color: var(--da-primary);
+}
+
+/* Landing page desktop animated dropdown menus */
+.t-nav-drop {
+  position: relative;
+}
+
+.t-nav-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 36px;
+  padding: 0.45rem 0.72rem;
+  border: none;
+  border-radius: var(--da-radius-sm);
+  background: transparent;
+  color: var(--da-text-muted);
+  font-family: var(--da-font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 140ms var(--t-ease-out), background-color 140ms var(--t-ease-out);
+}
+
+.t-nav-trigger:hover,
+.t-nav-trigger[aria-expanded='true'] {
+  color: var(--da-text);
+  background: var(--da-surface);
+}
+
+.t-nav-popover {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  z-index: 120;
+  width: min(21rem, calc(100vw - 2rem));
+  padding: 0.5rem;
+  border-radius: var(--da-radius-lg);
+  border: 1px solid var(--da-border);
+  background: color-mix(in srgb, var(--da-bg) 95%, transparent);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--da-shadow-3);
+  transform-origin: top left;
+  animation: t-menu-pop-in 170ms var(--t-ease-out) both;
+}
+
+.t-nav-popover-wide {
+  width: min(36rem, calc(100vw - 2rem));
+}
+
+.t-nav-list {
+  list-style: none;
+  margin: 0 !important;
+  padding: 0;
+  display: grid;
+  gap: 0.2rem;
+}
+
+.t-nav-list-2col {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.t-nav-list > li {
+  margin: 0 !important;
+  animation: t-item-in 200ms var(--t-ease-out) both;
+  animation-delay: calc(var(--item-i, 0) * 26ms);
+}
+
+.t-nav-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: var(--da-radius-md);
+  color: var(--da-text);
+  text-decoration: none;
+  transition: background-color 130ms var(--t-ease-out), transform 130ms var(--t-ease-out);
+}
+
+.t-nav-item:hover {
+  background: var(--da-surface-raised);
+  transform: translateX(2px);
+}
+
+.t-nav-item-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--da-radius-sm);
+  border: 1px solid var(--da-border);
+  background: var(--da-surface);
+  color: var(--da-text);
+  flex-shrink: 0;
+}
+
+.t-nav-item:hover .t-nav-item-icon {
+  border-color: var(--da-primary);
+  color: var(--da-primary-deep);
+}
+
+:root[data-theme='dark'] .t-nav-item:hover .t-nav-item-icon {
+  color: var(--da-primary);
+}
+
+.t-nav-item-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.t-nav-item-copy strong {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--da-text);
+  line-height: 1.3;
+}
+
+.t-nav-item-copy span {
+  font-size: 0.75rem;
+  color: var(--da-text-muted);
+  line-height: 1.35;
+}
+
+.t-nav-popover-foot {
+  margin-top: 0.45rem;
+  padding-top: 0.5rem;
+  padding-inline: 0.75rem;
+  border-top: 1px solid var(--da-hairline-cool);
+  font-size: 0.8rem;
+}
+
+.t-nav-popover-foot a {
+  color: var(--da-text-muted);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.t-nav-popover-foot a:hover {
+  color: var(--da-text);
 }
 
 /* Smooth chevron rotation for Starlight sidebar accordions */
@@ -1310,10 +1602,16 @@ starlight-theme-select select:hover {
   transition: transform var(--t-dur-fast) var(--t-ease-out);
 }
 
-/* Keep native dropdown motion instant when reduced motion is preferred */
+/* Keep dropdown motion instant when reduced motion is preferred */
 @media (prefers-reduced-motion: reduce) {
   .t-dropdown-menu,
   .t-dropdown-chevron,
+  .t-theme-menu,
+  .t-theme-menu > li,
+  .t-theme-icon-swap,
+  .t-nav-popover,
+  .t-nav-list > li,
+  .da-lp-mobile-panel,
   .sidebar-pane details > summary svg.caret {
     animation: none !important;
     transition: none !important;

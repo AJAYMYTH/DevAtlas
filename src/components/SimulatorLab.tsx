@@ -47,7 +47,7 @@ export function SimulatorLab() {
           <span className="da-badge">
             Scenarios solved: {passedIds.length}/{SIMULATIONS.length}
           </span>
-          <span className="da-hint">Deterministic checks — works completely offline.</span>
+          <span className="da-hint">Works offline.</span>
         </div>
 
         <div className="da-row" role="tablist" aria-label="Engineering simulation scenarios">

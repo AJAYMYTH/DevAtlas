@@ -81,7 +81,7 @@ export function ProgressView() {
           </div>
         </div>
         <p className="da-hint">
-          Stored locally under <code>devatlas.progress.v1</code>. No audio, transcripts, drafts, or email are persisted. These counts measure local practice completion only — not employability or external contribution credit.
+          Progress is saved on this device. Reset it anytime. See <a href="/privacy/">Privacy &amp; Data</a> for details.
         </p>
 
         <div className="da-row" style={{ marginTop: '0.9rem' }}>
@@ -106,6 +106,28 @@ export function ProgressView() {
           </p>
         )}
       </div>
+
+      <h2 style={{ fontSize: '1.25rem', marginTop: '1.5rem' }}>Engineering Simulator scenarios</h2>
+      <ul className="da-lesson-list">
+        {SIMULATIONS.map((sim) => {
+          const solved = solvedSims.includes(sim.id);
+          return (
+            <li key={sim.id} className="da-lesson-item">
+              <div>
+                <a href="/practice/simulator/" style={{ fontWeight: 600 }}>
+                  {sim.title}
+                </a>
+                <p className="da-hint" style={{ margin: '0.15rem 0 0 0' }}>
+                  {sim.category}
+                </p>
+              </div>
+              <span className={`da-badge ${solved ? 'da-badge-pass' : ''}`}>
+                {solved ? 'Completed' : 'Not solved'}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
 
       <h2 style={{ fontSize: '1.25rem', marginTop: '1.5rem' }}>Curriculum by module</h2>
       {MODULE_ORDER.map((mod) => {
@@ -144,9 +166,9 @@ export function ProgressView() {
       })}
 
       <dialog ref={dialogRef} aria-labelledby={dialogTitleId} className="da-card" style={{ maxWidth: '28rem', padding: '1.25rem' }}>
-        <h1 id={dialogTitleId} style={{ fontSize: '1.2rem', marginTop: 0 }}>
+        <h2 id={dialogTitleId} style={{ fontSize: '1.2rem', marginTop: 0 }}>
           Reset local progress?
-        </h1>
+        </h2>
         <p>
           This removes only DevAtlas progress saved on this device (<code>devatlas.progress.v1</code>). Other site data is untouched.
         </p>

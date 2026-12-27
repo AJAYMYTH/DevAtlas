@@ -1,0 +1,149 @@
+---
+import '@/styles/custom.css';
+import '@/styles/landing.css';
+import { ArrowRight } from 'lucide-react';
+import { LandingNavMenus } from '@/components/LandingNavMenus';
+import { ThemeMenu } from '@/components/ThemeMenu';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500&family=Noto+Sans+Kannada:wght@400;500&display=swap"
+    />
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('starlight-theme');
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const theme = saved === 'dark' || saved === 'light' ? saved : prefersDark ? 'dark' : 'light';
+          document.documentElement.dataset.theme = theme;
+        } catch {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+  </head>
+  <body class="da-lp-body">
+    <a class="da-lp-skip" href="#main-content">Skip to content</a>
+
+    <header class="da-lp-header">
+      <div class="da-lp-container da-lp-nav-inner">
+        <a href="/" class="da-lp-brand" aria-label="DevAtlas home">
+          <span class="da-lp-brand-mark" aria-hidden="true"></span>
+          <span>DevAtlas</span>
+        </a>
+
+        <LandingNavMenus client:load />
+
+        <div class="da-lp-nav-actions">
+          <ThemeMenu client:load />
+
+          <a href="/mindset/problem-solving/" class="da-btn da-btn-sm da-lp-header-cta">
+            Open docs
+            <ArrowRight className="da-icon" aria-hidden="true" />
+          </a>
+
+          <details class="da-lp-mobile-menu">
+            <summary class="da-lp-mobile-summary">Menu</summary>
+            <nav class="da-lp-mobile-panel" aria-label="Mobile">
+              <a href="#how-developers-think">How devs think</a>
+              <a href="#curriculum">Docs (20 lessons)</a>
+              <a href="/practice/first-pr/">First PR Lab</a>
+              <a href="/practice/simulator/">Engineering Simulator</a>
+              <a href="/explorer/">Repo Explorer</a>
+              <a href="/mentor/">Multilingual Mentor</a>
+              <a href="/progress/">Progress</a>
+              <a href="/privacy/">Privacy &amp; Data</a>
+            </nav>
+          </details>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <footer class="da-lp-footer">
+      <div class="da-lp-container">
+        <div class="da-footer">
+          <div class="da-footer-grid">
+            <div>
+              <div class="da-row" style="gap: 0.45rem; margin-bottom: 0.5rem;">
+                <span class="da-dot-green" aria-hidden="true"></span>
+                <strong style="color: var(--da-text); font-weight: 600;">DevAtlas</strong>
+              </div>
+              <p class="da-hint" style="max-width: 28ch;">
+                Practical developer workflows and multilingual engineering mentorship.
+              </p>
+            </div>
+
+            <div>
+              <h4>Learn</h4>
+              <ul>
+                <li><a href="/mindset/problem-solving/">Developer Mindset</a></li>
+                <li><a href="/developer-tools/terminal/">Developer Tools</a></li>
+                <li><a href="/git-github/pull-requests/">Git &amp; GitHub</a></li>
+                <li><a href="/open-source/contributing/">Open Source</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <h4>Practice</h4>
+              <ul>
+                <li><a href="/practice/first-pr/">First PR Lab</a></li>
+                <li><a href="/practice/simulator/">Engineering Simulator</a></li>
+                <li><a href="/explorer/">Repo Explorer</a></li>
+                <li><a href="/mentor/">Multilingual Mentor</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <h4>Workspace</h4>
+              <ul>
+                <li><a href="/progress/">Progress</a></li>
+                <li><a href="/privacy/">Privacy &amp; Data</a></li>
+                <li><a href="/technology-stacks/architecture/">Stack Trade-offs</a></li>
+                <li><a href="/ai/mcp/">MCP Architecture</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="da-footer-bottom">
+            <span>DevAtlas</span>
+            <span>Built for the Sarvam Year-End Hackathon 2026</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (() => {
+        document.querySelectorAll('.da-lp-mobile-panel a').forEach((link) => {
+          link.addEventListener('click', () => {
+            const menu = document.querySelector('.da-lp-mobile-menu');
+            if (menu && menu.hasAttribute('open')) menu.removeAttribute('open');
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
