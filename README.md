@@ -12,7 +12,7 @@ An open-source, multilingual developer learning platform helping beginners move 
 2. Try the weak draft (`"Fixed docs."`), inspect both the **diff** and **file tree**, and revise your draft and checks.
 3. Compare **Attempt 1 (`0/3`)** against your revised attempt (`3/3`). No external GitHub PR is created.
 4. Explore the [Engineering Simulator](https://devatlas-three.vercel.app/practice/simulator/) for 4 realistic decisions (`500` API errors, failed CI/CD lockfile, `merge` vs `rebase`, AI-generated code review).
-5. Ask a question in **Kannada, Hindi, or English** via `/mentor/` (or from any lesson drawer).
+5. For AI mentoring in **Kannada, Hindi, or English**, follow the [local setup](#local-setup) below to enable Sarvam calls, then open `/mentor/` or a lesson drawer. The hosted demo currently keeps live AI disabled; lessons, PR practice, and the simulator do not require a Sarvam API key.
 
 ## Verified features
 
